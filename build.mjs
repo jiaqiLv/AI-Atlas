@@ -261,7 +261,7 @@ function renderSection(section, items) {
 
   const groupsHtml = [...groups.entries()]
     .map(
-      ([name, list]) => `<section class="sec">
+      ([name, list]) => `<section class="sec sec--group">
   <div class="sec__head"><h2>${section.groupBy === "vendor" ? vendorIcon(name, "vicon--group") : ""}${esc(name || section.title)}</h2><p>${list.length} ${esc(section.itemNoun)}</p></div>
   <ol class="rows">${list.map((item, i) => itemRow(section, item, i + 1)).join("\n")}</ol>
 </section>`,

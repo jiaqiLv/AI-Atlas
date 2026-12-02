@@ -309,6 +309,16 @@ h1 {
   border-top: 1px solid var(--line-soft);
 }
 
+/* 同一分区内按厂商分组时，组与组之间收紧一些 */
+.sec--group {
+  padding-top: clamp(18px, 2.4vw, 24px);
+  padding-bottom: clamp(24px, 3.2vw, 32px);
+}
+
+.sec--group .sec__head {
+  margin-bottom: clamp(14px, 2vw, 20px);
+}
+
 .sec__head {
   display: flex;
   align-items: baseline;
