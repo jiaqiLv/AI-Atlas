@@ -1,0 +1,13 @@
+{
+  "name": "ai-atlas",
+  "private": true,
+  "type": "module",
+  "description": "A living knowledge base of AI models, tools, techniques and workflows.",
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "node build.mjs --watch"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
