@@ -61,10 +61,23 @@ const money = (n, currency) => {
   return `${CURRENCY[currency] || ""}${num}`;
 };
 
-function formatPrice(p) {
-  if (!p) return "";
-  const cur = p.currency || "USD";
-  return `${money(p.input, cur)} / ${money(p.output, cur)}`;
+const formatPrice = (p) =>
+  p ? `${money(p.input, p.currency || "USD")} / ${money(p.output, p.currency || "USD")}` : "";
+
+/** 纯文本取值，用于列表行的右侧元信息。 */
+function plainValue(field, item) {
+  const v = item[field.key];
+  if (v === undefined || v === null || v === "" || (Array.isArray(v) && !v.length)) return "";
+  switch (field.type) {
+    case "price":
+      return formatPrice(v);
+    case "tags":
+      return [].concat(v).join("、");
+    case "bool":
+      return v ? field.trueText || "是" : field.falseText || "否";
+    default:
+      return String(v);
+  }
 }
 
 function renderValue(field, item) {
@@ -72,11 +85,11 @@ function renderValue(field, item) {
   if (v === undefined || v === null || v === "" || (Array.isArray(v) && !v.length)) return "";
   switch (field.type) {
     case "price":
-      return formatPrice(v);
+      return esc(formatPrice(v));
     case "tags":
       return pills([].concat(v));
     case "bool":
-      return v ? field.trueText || "是" : field.falseText || "否";
+      return esc(v ? field.trueText || "是" : field.falseText || "否");
     default:
       return esc(v);
   }
@@ -85,6 +98,8 @@ function renderValue(field, item) {
 const pills = (list) =>
   `<span class="pills">${list.map((t) => `<span class="pill">${esc(t)}</span>`).join("")}</span>`;
 
+const pad2 = (n) => String(n).padStart(2, "0");
+
 /* ------------------------------------------------------------------ */
 /* 页面骨架                                                             */
 /* ------------------------------------------------------------------ */
@@ -92,17 +107,16 @@ const pills = (list) =>
 const FAVICON =
   "data:image/svg+xml," +
   encodeURIComponent(
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y=".9em" font-size="90">🗺️</text></svg>`,
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#08090b"/><circle cx="16" cy="16" r="5" fill="#4da3ff"/></svg>`,
   );
 
 function layout({ title, description, prefix, active, body }) {
   const nav = site.sections
     .map((s) => {
-      const label = `<span class="nav-en">${esc(s.title)}</span><span class="nav-zh">${esc(s.titleZh)}</span>`;
-      if (s.status !== "live")
-        return `<span class="nav-item disabled" title="即将上线">${label}</span>`;
-      const cls = s.slug === active ? "nav-item active" : "nav-item";
-      return `<a class="${cls}" href="${prefix}${s.slug}/">${label}</a>`;
+      if (s.status !== "live") return `<span class="is-planned">${esc(s.titleZh)}</span>`;
+      const cls = s.slug === active ? "is-active" : "";
+      const current = s.slug === active ? ' aria-current="page"' : "";
+      return `<a class="${cls}"${current} href="${prefix}${s.slug}/">${esc(s.titleZh)}</a>`;
     })
     .join("");
 
@@ -111,81 +125,98 @@ function layout({ title, description, prefix, active, body }) {
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#08090b" media="(prefers-color-scheme: dark)">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description || site.description)}">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(description || site.description)}">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
 <link rel="icon" href="${FAVICON}">
 <link rel="stylesheet" href="${prefix}assets/style.css">
 </head>
 <body>
-<header class="topbar">
-  <div class="topbar-inner">
-    <a class="brand" href="${prefix || "./"}">${esc(site.name)}<span>${esc(site.nameZh)}</span></a>
-    <nav class="nav">${nav}</nav>
-  </div>
+<header class="top">
+  <a class="brand" href="${prefix || "./"}"><span class="brand__dot" aria-hidden="true"></span>${esc(site.name)}<span class="brand__zh">${esc(site.nameZh)}</span></a>
+  <nav class="nav" aria-label="主导航">
+    ${nav}
+    <a class="nav__gh" href="${esc(site.repo)}" target="_blank" rel="noreferrer">GitHub ↗</a>
+  </nav>
 </header>
 <main>
 ${body}
 </main>
-<footer class="footer">
-  <div class="footer-inner">
-    <p>${esc(site.name)} · ${esc(site.nameZh)} — ${esc(site.tagline)}</p>
-    <p class="muted">更新于 ${esc(site.updated)} · <a href="${esc(site.repo)}" rel="noopener">GitHub</a></p>
-  </div>
+<footer class="foot">
+  <p>${esc(site.name)} · ${esc(site.nameZh)} — ${esc(site.tagline)}</p>
+  <nav aria-label="外部链接">
+    <span>更新于 ${esc(site.updated)}</span>
+    <a href="${esc(site.repo)}" target="_blank" rel="noreferrer">GitHub ↗</a>
+  </nav>
 </footer>
 </body>
 </html>
 `;
 }
 
-function card(section, item) {
-  const meta = section.fields
-    .filter((f) => f.card && !(section.groupBy && f.key === section.groupBy))
-    .map((f) => {
-      const html = renderValue(f, item);
-      if (!html) return "";
-      return `<div class="meta-item"><span class="meta-label">${esc(f.label)}</span><span class="meta-value">${html}</span></div>`;
-    })
-    .join("");
-
-  return `<a class="card" href="./${item.slug}/">
-  <h3 class="card-title">${esc(item.name)}</h3>
-  ${item.summary ? `<p class="card-summary">${inline(item.summary)}</p>` : ""}
-  <div class="card-meta">${meta}</div>
-</a>`;
-}
-
 /* ------------------------------------------------------------------ */
 /* 页面渲染                                                             */
 /* ------------------------------------------------------------------ */
 
+function rowRole(section, item) {
+  return section.fields
+    .filter((f) => f.card && !(section.groupBy && f.key === section.groupBy))
+    .map((f) => plainValue(f, item))
+    .filter(Boolean)
+    .join(" · ");
+}
+
+function itemRow(section, item, index) {
+  return `<li>
+  <a class="row" href="./${item.slug}/">
+    <span class="row__i">${pad2(index)}</span>
+    <span class="row__label">${esc(item.name)}</span>
+    <span class="row__role">${esc(rowRole(section, item))}</span>
+    ${item.summary ? `<span class="row__line">${inline(item.summary)}</span>` : ""}
+  </a>
+</li>`;
+}
+
 function renderHome(itemsBySection) {
-  const cards = site.sections
-    .map((s) => {
+  const live = site.sections.filter((s) => s.status === "live");
+  const total = Object.values(itemsBySection).reduce((n, l) => n + l.length, 0);
+  const firstLive = live[0];
+
+  const rows = site.sections
+    .map((s, i) => {
       const items = itemsBySection[s.slug] || [];
       const planned = s.status !== "live" || items.length === 0;
-      if (planned) {
-        return `<div class="card section-card planned">
-  <div class="section-card-head"><h3>${esc(s.title)}</h3><span class="zh">${esc(s.titleZh)}</span></div>
-  <p class="card-summary">${esc(s.blurb)}</p>
-  <div class="card-foot"><span class="badge">即将上线</span></div>
-</div>`;
-      }
-      return `<a class="card section-card" href="${s.slug}/">
-  <div class="section-card-head"><h3>${esc(s.title)}</h3><span class="zh">${esc(s.titleZh)}</span></div>
-  <p class="card-summary">${esc(s.blurb)}</p>
-  <div class="card-foot"><span class="muted">${items.length} ${esc(s.itemNoun)}</span><span class="arrow">进入 →</span></div>
-</a>`;
+      const meta = planned ? "即将上线" : `${items.length} ${s.itemNoun}`;
+      const inner = `
+    <span class="row__i">${pad2(i + 1)}</span>
+    <span class="row__label">${esc(s.titleZh)}<span class="row__en">${esc(s.title)}</span></span>
+    <span class="row__role">${esc(meta)}</span>
+    <span class="row__line">${esc(s.blurb)}</span>`;
+      return planned
+        ? `<li class="is-planned"><div class="row">${inner}</div></li>`
+        : `<li><a class="row" href="${s.slug}/">${inner}</a></li>`;
     })
     .join("\n");
 
   const body = `<section class="hero">
-  <h1>${esc(site.name)}</h1>
-  <p class="hero-zh">${esc(site.nameZh)}</p>
-  <p class="hero-tagline">${esc(site.tagline)}</p>
-  <p class="hero-sub">${esc(site.description)}</p>
+  <p class="eyebrow">${esc(site.name)}<span class="sep">/</span>Living knowledge base</p>
+  <h1>把散落的 AI 知识，<br>整理成一张<span class="accent">能用的地图</span>。</h1>
+  <p class="lede">${esc(site.description)}</p>
+  <p class="meta-line">${total} 条内容 · ${site.sections.length} 个分区 · 更新于 ${esc(site.updated)}</p>
+  <div class="hero-actions">
+    ${firstLive ? `<a class="btn btn--primary" href="${firstLive.slug}/">进入${esc(firstLive.titleZh)}</a>` : ""}
+    <a class="btn" href="${esc(site.repo)}" target="_blank" rel="noreferrer">GitHub ↗</a>
+  </div>
 </section>
-<section class="grid grid-2">
-${cards}
+<section class="sec" id="sections">
+  <div class="sec__head"><h2>目录 / Sections</h2><p>持续增补中</p></div>
+  <ol class="rows">${rows}</ol>
 </section>`;
 
   return layout({ title: `${site.name} · ${site.nameZh}`, prefix: "", active: "", body });
@@ -205,25 +236,24 @@ function renderSection(section, items) {
 
   const groupsHtml = [...groups.entries()]
     .map(
-      ([name, list]) => `<section class="group">
-  ${name ? `<h2 class="group-title">${esc(name)}<span class="count">${list.length}</span></h2>` : ""}
-  <div class="grid">${list.map((item) => card(section, item)).join("\n")}</div>
+      ([name, list]) => `<section class="sec">
+  <div class="sec__head"><h2>${esc(name || section.title)}</h2><p>${list.length} ${esc(section.itemNoun)}</p></div>
+  <ol class="rows">${list.map((item, i) => itemRow(section, item, i + 1)).join("\n")}</ol>
 </section>`,
     )
     .join("\n");
 
   const body = `<header class="page-head">
-  <p class="crumb"><a href="../">${esc(site.name)}</a><span>/</span>${esc(section.titleZh)}</p>
-  <h1>${esc(section.title)}</h1>
-  <p class="page-zh">${esc(section.titleZh)}</p>
+  <p class="eyebrow"><a href="../">${esc(site.name)}</a><span class="sep">/</span>${esc(section.title)}</p>
+  <h1>${esc(section.titleZh)}</h1>
   <p class="lede">${esc(section.blurb)}</p>
-  <p class="muted">共 ${items.length} ${esc(section.itemNoun)}</p>
+  <p class="meta-line">${items.length} ${esc(section.itemNoun)} · ${groups.size} ${esc(section.groupTitle || "组")}</p>
 </header>
-${section.note ? `<p class="note">${esc(section.note)}</p>` : ""}
+${section.note ? `<div class="note"><p>${esc(section.note)}</p></div>` : ""}
 ${groupsHtml}`;
 
   return layout({
-    title: `${section.title} · ${section.titleZh} — ${site.name}`,
+    title: `${section.titleZh} · ${section.title} — ${site.name}`,
     description: section.blurb,
     prefix: "../",
     active: section.slug,
@@ -231,13 +261,13 @@ ${groupsHtml}`;
   });
 }
 
-function renderItem(section, item) {
+function renderItem(section, item, items) {
   const specs = section.fields
     .filter((f) => f.type !== "tags")
     .map((f) => {
       const html = renderValue(f, item);
       if (!html) return "";
-      return `<div class="spec-row"><dt>${esc(f.label)}</dt><dd>${html}</dd></div>`;
+      return `<div class="spec__row"><dt>${esc(f.label)}</dt><dd>${html}</dd></div>`;
     })
     .join("");
 
@@ -251,18 +281,36 @@ function renderItem(section, item) {
     .join("");
 
   const links = (item.links || [])
-    .map((l) => `<a class="btn" href="${esc(l.url)}" rel="noopener">${esc(l.label)}</a>`)
+    .map((l) => `<a class="btn" href="${esc(l.url)}" target="_blank" rel="noreferrer">${esc(l.label)} ↗</a>`)
     .join("");
 
+  const groupValue = section.groupBy ? item[section.groupBy] : "";
+
+  // 上一个 / 下一个优先在同一个分组内移动（例如同厂商），没有分组时按全表顺序
+  const scope = section.groupBy
+    ? items.filter((i) => i[section.groupBy] === item[section.groupBy])
+    : items;
+  const idx = scope.findIndex((i) => i.slug === item.slug);
+  const prev = idx > 0 ? scope[idx - 1] : null;
+  const next = idx >= 0 && idx < scope.length - 1 ? scope[idx + 1] : null;
+
+  const pagerLeft = prev
+    ? `<a class="pager__link" href="../${prev.slug}/"><span class="pager__dir">← 上一个</span><span class="pager__name">${esc(prev.name)}</span></a>`
+    : `<a class="pager__link" href="../../${section.slug}/"><span class="pager__dir">← 返回</span><span class="pager__name">${esc(section.titleZh)}</span></a>`;
+
+  const pagerRight = next
+    ? `<a class="pager__link pager__link--next" href="../${next.slug}/"><span class="pager__dir">下一个 →</span><span class="pager__name">${esc(next.name)}</span></a>`
+    : "";
+
   const body = `<article class="item">
-  <p class="crumb"><a href="../../">${esc(site.name)}</a><span>/</span><a href="../../${section.slug}/">${esc(section.titleZh)}</a></p>
+  <p class="eyebrow"><a href="../../">${esc(site.name)}</a><span class="sep">/</span><a href="../../${section.slug}/">${esc(section.titleZh)}</a>${groupValue ? `<span class="sep">/</span>${esc(groupValue)}` : ""}</p>
   <h1>${esc(item.name)}</h1>
   ${item.summary ? `<p class="lede">${inline(item.summary)}</p>` : ""}
-  ${tagFields ? `<div class="tag-row">${tagFields}</div>` : ""}
+  ${tagFields}
   ${specs ? `<dl class="spec">${specs}</dl>` : ""}
   ${item.body ? `<div class="prose">${md(item.body)}</div>` : ""}
   ${links ? `<div class="actions">${links}</div>` : ""}
-  <p class="back"><a href="../../${section.slug}/">← 返回${esc(section.titleZh)}</a></p>
+  <nav class="pager" aria-label="条目导航">${pagerLeft}${pagerRight}</nav>
 </article>`;
 
   return layout({
@@ -298,7 +346,6 @@ async function build() {
   }
 
   const writes = [];
-
   writes.push(writeFile(path.join(DIST, "index.html"), renderHome(itemsBySection)));
 
   for (const section of site.sections) {
@@ -312,7 +359,7 @@ async function build() {
       if (!item.slug) throw new Error(`${section.slug} 中存在缺少 slug 的条目：${item.name}`);
       const itemDir = path.join(dir, item.slug);
       await mkdir(itemDir, { recursive: true });
-      writes.push(writeFile(path.join(itemDir, "index.html"), renderItem(section, item)));
+      writes.push(writeFile(path.join(itemDir, "index.html"), renderItem(section, item, items)));
     }
   }
 
