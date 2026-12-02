@@ -630,6 +630,43 @@ a.row:hover .row__line {
   max-width: var(--maxw);
   margin: 0 auto;
   padding: 0 var(--gutter) clamp(40px, 7vh, 72px);
+  scroll-margin-top: calc(var(--head-h) + 16px);
+}
+
+.chart__notes {
+  margin-top: 18px;
+  border-top: 1px solid var(--line-soft);
+}
+
+.chart__notes summary {
+  padding: 14px 0;
+  cursor: pointer;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--faint);
+  transition: color 0.18s;
+}
+
+.chart__notes summary:hover {
+  color: var(--accent);
+}
+
+.chart__notes .prose {
+  margin-top: 0;
+  max-width: 62em;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.chart__notes .prose h2 {
+  margin-top: 26px;
+  font-size: 17px;
+}
+
+.chart__notes .prose h2:first-child {
+  margin-top: 8px;
 }
 
 .chart {

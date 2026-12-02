@@ -2,7 +2,7 @@
  * 「能力 × 价格」图生成器。
  *
  * 纯函数，输入 data/landscape.mjs 的数组，输出一段独立 SVG。
- * 构建时同时写到 dist/landscape/ 与 dist/assets/landscape.svg。
+ * 构建时内联到 /models/ 页面顶部，同时导出 dist/assets/landscape.svg。
  */
 import vendors from "../data/vendors.mjs";
 import { USD_PER_CNY } from "../data/landscape.mjs";

@@ -64,7 +64,7 @@ python3 -m http.server -d dist 8000   # 预览：http://localhost:8000
 
 ### 能力 × 价格图
 
-`/landscape/` 是一张单独的散点图：纵轴为 AA 智能分，横轴为每百万 token 输出价（对数刻度），圆点内是厂商图标，圆环颜色区分开放程度，点大小表示上下文长度。
+`/models/` 页面顶部是一张能力 × 价格散点图：纵轴为 AA 智能分，横轴为每百万 token 输出价（对数刻度），圆点内是厂商图标，圆环颜色区分开放程度，点大小表示上下文长度。图表下方的模型列表按厂商归档，不再单独设图表页。
 
 只维护两个数据文件：
 
@@ -85,8 +85,9 @@ python3 -m http.server -d dist 8000   # 预览：http://localhost:8000
 
 构建会同时产出：
 
-- `dist/landscape/index.html`：带说明的在线页
+- `dist/models/index.html`：模型列表 + 顶部能力 × 价格图
 - `dist/assets/landscape.svg`：可单独下载/嵌入文档的图
+- `dist/landscape/index.html`：旧地址的跳转页，指向 `/models/#landscape`
 
 ### 加一个新分区（工具 / 技术 / 工作流）
 
