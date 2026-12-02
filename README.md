@@ -17,8 +17,8 @@ AI Atlas 是一个面向实践的中文 AI 图鉴：**模型 · 工具 · 技术
 │   └── models.mjs      # 模型条目数据
 ├── assets/style.css    # 全站样式（与分区无关，组件级抽象）
 ├── build.mjs           # 静态生成器：data → dist/
-├── dist/               # 构建产物（已 gitignore）
-└── .github/workflows/pages.yml  # 推送到 main 自动部署 GitHub Pages
+├── scripts/deploy.mjs  # 构建并发布 dist/ 到 gh-pages 分支
+└── dist/               # 构建产物（已 gitignore）
 ```
 
 ## 本地使用
@@ -105,5 +105,17 @@ python3 -m http.server -d dist 8000   # 预览：http://localhost:8000
 
 ## 部署
 
-推送到 `main` 后，GitHub Actions 会执行 `node build.mjs` 并把 `dist/` 发布到 GitHub Pages。
-首次使用需在仓库 **Settings → Pages → Source** 选择 **GitHub Actions**。
+本项目用**分支部署**，不依赖 GitHub Actions：
+
+```bash
+npm run deploy      # 等价于 node scripts/deploy.mjs
+```
+
+它会构建 `dist/`，然后把产物强推到 `gh-pages` 分支（`main` 保持只有源码）。
+
+首次使用时在仓库 **Settings → Pages → Build and deployment → Source** 选择
+**Deploy from a branch**，分支选 **gh-pages**，目录选 **/ (root)**。
+
+> 每次改完内容，`npm run deploy` 一次即可更新线上站点。
+> `dist/` 里的 `.nojekyll` 会关闭 Jekyll 处理，纯静态产物原样发布。
+

@@ -333,6 +333,8 @@ async function build() {
 
   await mkdir(path.join(DIST, "assets"), { recursive: true });
   await cp(path.join(ROOT, "assets"), path.join(DIST, "assets"), { recursive: true });
+  // 关掉 GitHub Pages 的 Jekyll 处理：纯静态产物不需要，也能避免以 _ 开头的文件被吞掉
+  writes.push(writeFile(path.join(DIST, ".nojekyll"), ""));
   await Promise.all(writes);
 
   const count = Object.values(itemsBySection).reduce((n, l) => n + l.length, 0);
