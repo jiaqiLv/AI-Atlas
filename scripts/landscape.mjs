@@ -66,7 +66,7 @@ function radius(ctx) {
 
 export function landscapeSvg(items) {
   const W = 1240;
-  const H = 1010;
+  const H = 1004;
   const X0 = 88;
   const X1 = 1184;
   const PY0 = 150;
@@ -90,8 +90,8 @@ export function landscapeSvg(items) {
 
   /* ---------------- 标题 ---------------- */
   push(`<text x="${X0}" y="62" font-size="30" font-weight="600" letter-spacing="-0.6" fill="${C.ink}">能力 × 价格</text>`);
-  push(`<text x="${X0}" y="92" font-size="13.5" fill="${C.muted}">横轴越靠左越便宜，纵轴越高越强；圆点内是厂商图标，圆环颜色表示权重。</text>`);
-  push(`<text x="${X0}" y="118" font-size="11.5" fill="${C.faint}">圆点大小 = 上下文长度，1M 及以上更大；价格已统一折算为美元。</text>`);
+  push(`<text x="${X0}" y="92" font-size="13.5" fill="${C.muted}">横轴越靠左越便宜，纵轴越高越强；圆环颜色表示开放程度。</text>`);
+  push(`<text x="${X0}" y="118" font-size="11.5" fill="${C.faint}">圆点大小表示上下文长度；价格已统一折算为美元。</text>`);
 
   /* 图例：前沿线 + 权重 */
   push(`<line x1="716" y1="66" x2="742" y2="66" stroke="${C.faint}" stroke-width="1.4" stroke-dasharray="4 4"/>`);
@@ -251,7 +251,6 @@ export function landscapeSvg(items) {
 
   /* ---------------- 厂商图例 ---------------- */
   push(`<text x="${X0}" y="886" font-size="13" font-weight="600" fill="${C.ink}">厂商</text>`);
-  push(`<text x="${X0 + 44}" y="886" font-size="11.5" fill="${C.faint}">图标来源 Simple Icons / theSVG / Iconify Logos</text>`);
 
   const vendorNames = Object.keys(vendors);
   const cols = 10;
@@ -266,8 +265,7 @@ export function landscapeSvg(items) {
   });
 
   /* ---------------- 脚注 ---------------- */
-  push(`<text x="${X0}" y="986" font-size="10.5" fill="${C.faint}">价格取官方标准按量价（每百万 token 输出），人民币按 1 USD = ${USD_PER_CNY} CNY 折算；未计 batch、缓存与限时折扣。</text>`);
-  push(`<text x="${X0}" y="1002" font-size="10.5" fill="${C.faint}">AA 分来自 Artificial Analysis Intelligence Index v5.0.2，核对于 2026-12-02；同价位点有轻微横向避让，便于阅读。</text>`);
+  push(`<text x="${X0}" y="986" font-size="10.5" fill="${C.faint}">价格取官方标准按量价（每百万 token 输出），人民币按 1 USD = ${USD_PER_CNY} CNY 折算；AA 分来自 Artificial Analysis。</text>`);
 
   push(`</svg>`);
   return out.join("\n");

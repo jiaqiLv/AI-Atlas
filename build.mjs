@@ -238,26 +238,12 @@ function renderHome(itemsBySection) {
 function renderChartLead(items) {
   const svg = landscapeSvg(items);
   const priced = items.filter((i) => i.price);
-  const scored = items.filter((i) => i.aa != null && i.price);
   return `<section class="chart-wrap" id="landscape" aria-label="能力 × 价格图">
   <p class="chart__hint">图表较宽，可左右滑动查看完整内容 →</p>
   <figure class="chart">
     ${svg}
   </figure>
-  <p class="chart__caption">图表覆盖更广的 ${items.length} 个模型，其中 ${priced.length} 个有公开报价、${scored.length} 个进入散点；更新于 ${esc(site.updated)}。越靠左上，单位价格买到的能力越强；虚线是「性价比前沿」。同一张图也可导出为 <a href="../assets/landscape.svg" download>SVG</a>，直接放进文档或幻灯片。</p>
-  <details class="chart__notes">
-    <summary>怎么读、口径与更新方式</summary>
-    <div class="prose">
-      <h2>怎么读</h2>
-      <p>越靠左上，单位价格买到的能力越强。图中虚线是「性价比前沿」——在同一能力档位里最便宜的那几个模型连成的线，线左上方的点意味着还有更划算的选择。</p>
-      <p>散点只画同时有 AA 分和公开报价的模型。没有公开评分或没有标准按量价的模型（例如部分预览版、区域限定版）仍会出现在图下方的「全量价格分布」里，只按价格排队。</p>
-      <h2>口径</h2>
-      <p>价格取各厂商官方标准按量价，单位是每百万 token 的<strong>输出价</strong>；人民币按 1 USD = 7.2 CNY 统一折算，避免两条币种轴混排。未计入 batch、缓存命中与限时折扣，实际账单通常更低。</p>
-      <p>AA 分来自 Artificial Analysis Intelligence Index；LMArena 分数单独维护在速查表里。两张榜单的口径不同，不建议直接相加。</p>
-      <h2>怎么更新</h2>
-      <p>只改一个文件：<code>data/landscape.mjs</code>。每个模型一行，填 <code>name / vendor / aa / price / ctx / weights</code>，没有的字段写 <code>null</code>。厂商图标在 <code>data/vendors.mjs</code>，新增厂商时补一条 SVG 路径即可。改完跑 <code>node build.mjs</code>，网站与导出图会一起更新。</p>
-    </div>
-  </details>
+  <p class="chart__caption">图表含 ${items.length} 个模型，其中 ${priced.length} 个有公开报价。越靠左上，单位价格买到的能力越强；虚线为性价比前沿。</p>
 </section>`;
 }
 
