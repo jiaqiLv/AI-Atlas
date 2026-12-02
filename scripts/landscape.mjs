@@ -56,7 +56,9 @@ function icon(vendor, cx, cy, size, color) {
   const s = size / Math.max(vw, vh);
   const tx = cx - s * (vx + vw / 2);
   const ty = cy - s * (vy + vh / 2);
-  return `<g transform="translate(${tx.toFixed(2)} ${ty.toFixed(2)}) scale(${s.toFixed(4)})" fill="${color}">${v.svg}</g>`;
+  // 去掉图标自带的 <title>：否则它会被当成外层 <svg> 的标题，鼠标停在任意位置都显示厂商名
+  const body = v.svg.replace(/<title>[\s\S]*?<\/title>/g, "");
+  return `<g transform="translate(${tx.toFixed(2)} ${ty.toFixed(2)}) scale(${s.toFixed(4)})" fill="${color}">${body}</g>`;
 }
 
 function radius(ctx) {
@@ -215,12 +217,14 @@ export function landscapeSvg(items) {
 
   for (const p of scored) {
     const color = WEIGHT_COLOR[p.weights] || C.faint;
+    // 每个点单独包一层 <g>，title 只作用于这个点，避免整张图共用一个提示
+    push(`<g class="pt"><title>${esc(p.name)} · AA ${p.aa} · ${fmtPrice(p.usd)} / 百万 token 输出</title>`);
     push(`<circle cx="${p.cx.toFixed(1)}" cy="${p.cy.toFixed(1)}" r="${p.r}" fill="${C.white}" stroke="${color}" stroke-width="2"/>`);
     push(icon(p.vendor, p.cx, p.cy, p.r * 1.05, C.ink));
     push(
       `<text x="${p.label.x.toFixed(1)}" y="${(p.label.y + 10.5).toFixed(1)}" font-size="11" fill="${C.ink}" stroke="${C.white}" stroke-width="3" paint-order="stroke" stroke-linejoin="round">${esc(p.name)}</text>`,
     );
-    push(`<title>${esc(p.name)} · AA ${p.aa} · ${fmtPrice(p.usd)} / 百万 token 输出</title>`);
+    push(`</g>`);
   }
 
   /* ---------------- 全量价格带 ---------------- */
@@ -240,9 +244,10 @@ export function landscapeSvg(items) {
     lastX[lane] = p.cx;
     const cy = lanes[lane];
     const color = WEIGHT_COLOR[p.weights] || C.faint;
+    push(`<g class="pt"><title>${esc(p.name)} · ${fmtPrice(p.usd)} / 百万 token 输出</title>`);
     push(`<circle cx="${p.cx.toFixed(1)}" cy="${cy}" r="11.5" fill="${C.white}" stroke="${color}" stroke-width="1.6"/>`);
     push(icon(p.vendor, p.cx, cy, 11, C.ink));
-    push(`<title>${esc(p.name)} · ${fmtPrice(p.usd)} / 百万 token 输出</title>`);
+    push(`</g>`);
   }
   push(`<line x1="${X0}" y1="828" x2="${X1}" y2="828" stroke="#d2d2d7" stroke-width="1"/>`);
   for (const t of priceTicks) {
