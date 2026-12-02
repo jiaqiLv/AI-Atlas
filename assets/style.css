@@ -319,6 +319,9 @@ h1 {
 
 .sec__head h2 {
   margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 9px;
   font-family: var(--mono);
   font-size: 11px;
   font-weight: 500;
@@ -332,6 +335,53 @@ h1 {
   font-size: 12.5px;
   color: var(--faint);
   text-align: right;
+}
+
+/* ---------------------------------------------------------------- 厂商图标 */
+
+.vicon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 17px;
+  height: 17px;
+  flex: 0 0 auto;
+  color: var(--faint);
+  transition: color 0.18s;
+}
+
+.vicon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.vicon--group {
+  width: 17px;
+  height: 17px;
+  color: var(--dim);
+}
+
+.row__label .vicon {
+  align-self: center;
+  margin-right: -2px;
+}
+
+a.row:hover .row__label .vicon,
+a.row:focus-visible .row__label .vicon {
+  color: var(--accent);
+}
+
+.item h1 {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 1.6vw, 18px);
+}
+
+.vicon--title {
+  width: clamp(26px, 3vw, 36px);
+  height: clamp(26px, 3vw, 36px);
+  color: var(--dim);
 }
 
 /* ---------------------------------------------------------------- 列表行 */

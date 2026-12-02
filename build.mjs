@@ -13,6 +13,7 @@ import { existsSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { site } from "./data/site.mjs";
+import vendors from "./data/vendors.mjs";
 import landscapeItems from "./data/landscape.mjs";
 import { landscapeSvg } from "./scripts/landscape.mjs";
 
@@ -102,6 +103,15 @@ const pills = (list) =>
 
 const pad2 = (n) => String(n).padStart(2, "0");
 
+/** 厂商图标：与图表共用 data/vendors.mjs，渲染成跟随文字颜色的内联 SVG。 */
+function vendorIcon(name, className = "") {
+  const v = vendors[name];
+  if (!v) return "";
+  const [vx, vy, vw, vh] = v.vb;
+  const cls = className ? `vicon ${className}` : "vicon";
+  return `<span class="${cls}" aria-hidden="true"><svg viewBox="${vx} ${vy} ${vw} ${vh}" focusable="false"><g fill="currentColor">${v.svg}</g></svg></span>`;
+}
+
 /* ------------------------------------------------------------------ */
 /* 页面骨架                                                             */
 /* ------------------------------------------------------------------ */
@@ -183,7 +193,7 @@ function itemRow(section, item, index) {
   return `<li>
   <a class="row" href="./${item.slug}/">
     <span class="row__i">${pad2(index)}</span>
-    <span class="row__label">${esc(item.name)}</span>
+    <span class="row__label">${vendorIcon(item.vendor)}${esc(item.name)}</span>
     <span class="row__role">${esc(rowRole(section, item))}</span>
     ${item.summary ? `<span class="row__line">${inline(item.summary)}</span>` : ""}
   </a>
@@ -245,7 +255,7 @@ function renderSection(section, items) {
   const groupsHtml = [...groups.entries()]
     .map(
       ([name, list]) => `<section class="sec">
-  <div class="sec__head"><h2>${esc(name || section.title)}</h2><p>${list.length} ${esc(section.itemNoun)}</p></div>
+  <div class="sec__head"><h2>${section.groupBy === "vendor" ? vendorIcon(name, "vicon--group") : ""}${esc(name || section.title)}</h2><p>${list.length} ${esc(section.itemNoun)}</p></div>
   <ol class="rows">${list.map((item, i) => itemRow(section, item, i + 1)).join("\n")}</ol>
 </section>`,
     )
@@ -350,7 +360,7 @@ function renderItem(section, item, items) {
 
   const body = `<article class="item">
   <p class="eyebrow"><a href="../../">${esc(site.name)}</a><span class="sep">/</span><a href="../../${section.slug}/">${esc(section.titleZh)}</a>${groupValue ? `<span class="sep">/</span>${esc(groupValue)}` : ""}</p>
-  <h1>${esc(item.name)}</h1>
+  <h1>${vendorIcon(item.vendor, "vicon--title")}${esc(item.name)}</h1>
   ${item.summary ? `<p class="lede">${inline(item.summary)}</p>` : ""}
   ${tagFields}
   ${specs ? `<dl class="spec">${specs}</dl>` : ""}
