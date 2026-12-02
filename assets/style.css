@@ -321,7 +321,7 @@ h1 {
   margin: 0;
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: 7px;
   font-family: var(--mono);
   font-size: 11px;
   font-weight: 500;
@@ -343,8 +343,8 @@ h1 {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 17px;
-  height: 17px;
+  width: 13px;
+  height: 13px;
   flex: 0 0 auto;
   color: var(--faint);
   transition: color 0.18s;
@@ -357,31 +357,16 @@ h1 {
 }
 
 .vicon--group {
-  width: 17px;
-  height: 17px;
+  width: 13px;
+  height: 13px;
   color: var(--dim);
 }
 
-.row__label .vicon {
-  align-self: center;
-  margin-right: -2px;
-}
-
-a.row:hover .row__label .vicon,
-a.row:focus-visible .row__label .vicon {
-  color: var(--accent);
-}
-
-.item h1 {
-  display: flex;
-  align-items: center;
-  gap: clamp(12px, 1.6vw, 18px);
-}
-
-.vicon--title {
-  width: clamp(26px, 3vw, 36px);
-  height: clamp(26px, 3vw, 36px);
-  color: var(--dim);
+.vicon--crumb {
+  width: 12px;
+  height: 12px;
+  margin-right: 6px;
+  vertical-align: -0.16em;
 }
 
 /* ---------------------------------------------------------------- 列表行 */

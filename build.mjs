@@ -193,7 +193,7 @@ function itemRow(section, item, index) {
   return `<li>
   <a class="row" href="./${item.slug}/">
     <span class="row__i">${pad2(index)}</span>
-    <span class="row__label">${vendorIcon(item.vendor)}${esc(item.name)}</span>
+    <span class="row__label">${esc(item.name)}</span>
     <span class="row__role">${esc(rowRole(section, item))}</span>
     ${item.summary ? `<span class="row__line">${inline(item.summary)}</span>` : ""}
   </a>
@@ -359,8 +359,8 @@ function renderItem(section, item, items) {
     : "";
 
   const body = `<article class="item">
-  <p class="eyebrow"><a href="../../">${esc(site.name)}</a><span class="sep">/</span><a href="../../${section.slug}/">${esc(section.titleZh)}</a>${groupValue ? `<span class="sep">/</span>${esc(groupValue)}` : ""}</p>
-  <h1>${vendorIcon(item.vendor, "vicon--title")}${esc(item.name)}</h1>
+  <p class="eyebrow"><a href="../../">${esc(site.name)}</a><span class="sep">/</span><a href="../../${section.slug}/">${esc(section.titleZh)}</a>${groupValue ? `<span class="sep">/</span>${section.groupBy === "vendor" ? vendorIcon(item.vendor, "vicon--crumb") : ""}${esc(groupValue)}` : ""}</p>
+  <h1>${esc(item.name)}</h1>
   ${item.summary ? `<p class="lede">${inline(item.summary)}</p>` : ""}
   ${tagFields}
   ${specs ? `<dl class="spec">${specs}</dl>` : ""}
