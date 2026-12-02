@@ -13,6 +13,8 @@ import { existsSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { site } from "./data/site.mjs";
+import landscapeItems from "./data/landscape.mjs";
+import { landscapeSvg } from "./scripts/landscape.mjs";
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const DIST = path.join(ROOT, "dist");
@@ -120,6 +122,10 @@ function layout({ title, description, prefix, active, body }) {
     })
     .join("");
 
+  const chartActive = active === "landscape" ? " is-active" : "";
+  const chartCurrent = active === "landscape" ? ' aria-current="page"' : "";
+  const chartLink = `<a class="${chartActive.trim()}"${chartCurrent} href="${prefix}landscape/">能力 × 价格</a>`;
+
   return `<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -142,6 +148,7 @@ function layout({ title, description, prefix, active, body }) {
   <a class="brand" href="${prefix || "./"}"><span class="brand__dot" aria-hidden="true"></span>${esc(site.name)}<span class="brand__zh">${esc(site.nameZh)}</span></a>
   <nav class="nav" aria-label="主导航">
     ${nav}
+    ${chartLink}
     <a class="nav__gh" href="${esc(site.repo)}" target="_blank" rel="noreferrer">GitHub ↗</a>
   </nav>
 </header>
@@ -211,6 +218,7 @@ function renderHome(itemsBySection) {
   <p class="meta-line">${total} 条内容 · ${site.sections.length} 个分区 · 更新于 ${esc(site.updated)}</p>
   <div class="hero-actions">
     ${firstLive ? `<a class="btn btn--primary" href="${firstLive.slug}/">进入${esc(firstLive.titleZh)}</a>` : ""}
+    <a class="btn" href="landscape/">能力 × 价格图</a>
     <a class="btn" href="${esc(site.repo)}" target="_blank" rel="noreferrer">GitHub ↗</a>
   </div>
 </section>
@@ -250,6 +258,7 @@ function renderSection(section, items) {
   <p class="meta-line">${items.length} ${esc(section.itemNoun)} · ${groups.size} ${esc(section.groupTitle || "组")}</p>
 </header>
 ${section.note ? `<div class="note"><p>${esc(section.note)}</p></div>` : ""}
+${section.link ? `<div class="note"><p><a class="note__link" href="${esc(/^https?:|^\//.test(section.link.href) ? section.link.href : `../${section.link.href}`)}">${esc(section.link.label)}</a></p></div>` : ""}
 ${groupsHtml}`;
 
   return layout({
@@ -257,6 +266,43 @@ ${groupsHtml}`;
     description: section.blurb,
     prefix: "../",
     active: section.slug,
+    body,
+  });
+}
+
+function renderLandscape(items) {
+  const svg = landscapeSvg(items);
+  const priced = items.filter((i) => i.price);
+  const scored = items.filter((i) => i.aa != null && i.price);
+  const body = `<header class="page-head">
+  <p class="eyebrow"><a href="../">${esc(site.name)}</a><span class="sep">/</span>Landscape</p>
+  <h1>能力 × 价格</h1>
+  <p class="lede">一张图看清前沿模型的位置：纵轴是 Artificial Analysis 智能分，横轴是每百万 token 的输出价（对数刻度）。圆点是厂商，圆环颜色区分开放程度，点越大上下文越长。</p>
+  <p class="meta-line">${items.length} 个模型 · ${priced.length} 个有公开报价 · ${scored.length} 个进入散点 · 更新于 ${esc(site.updated)}</p>
+</header>
+<section class="chart-wrap">
+  <p class="chart__hint">图表较宽，可左右滑动查看完整内容 →</p>
+  <figure class="chart">
+    ${svg}
+  </figure>
+  <p class="chart__caption">同一张图也会导出为 <a href="../assets/landscape.svg" download>SVG</a>，可直接放进文档或幻灯片；改完 <code>data/landscape.mjs</code> 重新构建即可刷新。</p>
+</section>
+<section class="prose prose--wide">
+  <h2>怎么读</h2>
+  <p>越靠左上，单位价格买到的能力越强。图中虚线是「性价比前沿」——在同一能力档位里最便宜的那几个模型连成的线，线左上方的点意味着还有更划算的选择。</p>
+  <p>散点只画同时有 AA 分和公开报价的模型。没有公开评分或没有标准按量价的模型（例如部分预览版、区域限定版）仍会出现在下方的「全量价格分布」里，只按价格排队。</p>
+  <h2>口径</h2>
+  <p>价格取各厂商官方标准按量价，单位是每百万 token 的<strong>输出价</strong>；人民币按 1 USD = 7.2 CNY 统一折算，避免两条币种轴混排。未计入 batch、缓存命中与限时折扣，实际账单通常更低。</p>
+  <p>AA 分来自 Artificial Analysis Intelligence Index；LMArena 分数单独维护在速查表里。两张榜单的口径不同，不建议直接相加。</p>
+  <h2>怎么更新</h2>
+  <p>只改一个文件：<code>data/landscape.mjs</code>。每个模型一行，填 <code>name / vendor / aa / price / ctx / weights</code>，没有的字段写 <code>null</code>。厂商图标在 <code>data/vendors.mjs</code>，新增厂商时补一条 SVG 路径即可。改完跑 <code>node build.mjs</code>，网站与导出图会一起更新。</p>
+</section>`;
+
+  return layout({
+    title: `能力 × 价格 — ${site.name}`,
+    description: "用一张图对比主流大模型的能力评分与 API 价格，含厂商图标、开放权重标记与性价比前沿。",
+    prefix: "../",
+    active: "landscape",
     body,
   });
 }
@@ -380,6 +426,13 @@ async function build() {
 
   await mkdir(path.join(DIST, "assets"), { recursive: true });
   await cp(path.join(ROOT, "assets"), path.join(DIST, "assets"), { recursive: true });
+
+  // 能力 × 价格图：页面内联同一份 SVG，同时单独导出一份供文档/幻灯片使用
+  const chartSvg = landscapeSvg(landscapeItems);
+  const chartDir = path.join(DIST, "landscape");
+  await mkdir(chartDir, { recursive: true });
+  writes.push(writeFile(path.join(chartDir, "index.html"), renderLandscape(landscapeItems)));
+  writes.push(writeFile(path.join(DIST, "assets", "landscape.svg"), chartSvg));
   // 关掉 GitHub Pages 的 Jekyll 处理：纯静态产物不需要，也能避免以 _ 开头的文件被吞掉
   writes.push(writeFile(path.join(DIST, ".nojekyll"), ""));
   await Promise.all(writes);

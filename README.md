@@ -14,9 +14,12 @@ AI Atlas 是一个面向实践的中文 AI 图鉴：**模型 · 工具 · 技术
 .
 ├── data/
 │   ├── site.mjs        # 站点信息 + 分区注册表（栏目标题、字段、分组方式）
-│   └── models.mjs      # 模型条目数据
+│   ├── models.mjs      # 模型条目数据
+│   ├── landscape.mjs   # 「能力 × 价格」图的数据（每个模型一行）
+│   └── vendors.mjs     # 厂商图标（内联 SVG 路径）
 ├── assets/style.css    # 全站样式（与分区无关，组件级抽象）
 ├── build.mjs           # 静态生成器：data → dist/
+├── scripts/landscape.mjs # 「能力 × 价格」SVG 生成器
 ├── scripts/deploy.mjs  # 构建并发布 dist/ 到 gh-pages 分支
 └── dist/               # 构建产物（已 gitignore）
 ```
@@ -58,6 +61,32 @@ python3 -m http.server -d dist 8000   # 预览：http://localhost:8000
 ```
 
 `pricing` 的单位是**每百万 token**，`currency` 支持 `USD` / `CNY`（按厂商定价页原币种记录，不做汇率折算）。
+
+### 能力 × 价格图
+
+`/landscape/` 是一张单独的散点图：纵轴为 AA 智能分，横轴为每百万 token 输出价（对数刻度），圆点内是厂商图标，圆环颜色区分开放程度，点大小表示上下文长度。
+
+只维护两个数据文件：
+
+```js
+// data/landscape.mjs
+{
+  name: "Claude Fable 5.2",
+  vendor: "Anthropic",              // 需在 data/vendors.mjs 里有同名图标
+  aa: 65,                           // Artificial Analysis 智能分；没有写 null
+  lmarena: 1477,                    // 可选，仅备查
+  price: { in: 8, out: 40, cur: "USD" },  // 每百万 token；没有公开价写 null
+  ctx: "1M",
+  weights: "闭源",                   // 闭源 / 开源 / 部分开放
+}
+```
+
+人民币价格会在绘图时按 `USD_PER_CNY`（默认 7.2）统一折算成美元，避免两种币种混在一条轴上。新增厂商时，在 `data/vendors.mjs` 里补一条 `{ short, vb, svg }`，图标会自动出现在散点、价格带和底部图例中。
+
+构建会同时产出：
+
+- `dist/landscape/index.html`：带说明的在线页
+- `dist/assets/landscape.svg`：可单独下载/嵌入文档的图
 
 ### 加一个新分区（工具 / 技术 / 工作流）
 

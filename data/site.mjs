@@ -26,6 +26,7 @@ export const site = {
       itemNoun: "个模型",
       note:
         "价格按每百万 token 的官方标价（输入 / 输出），核对于 2026-12-02；币种沿用各厂商定价页。能力标签以官方文档为准，欢迎提交修正。",
+      link: { href: "landscape/", label: "想看能力与价格的整体位置？打开「能力 × 价格」图 →" },
       fields: [
         { key: "vendor", label: "厂商", type: "text", card: true },
         { key: "context", label: "上下文", type: "text", card: true },
