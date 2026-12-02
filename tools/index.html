@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#08090b" media="(prefers-color-scheme: dark)">
+<title>工具图鉴 · Tools — AI Atlas</title>
+<meta name="description" content="编程 Agent 的形态、价格、自主性与适用场景，按类别归档。">
+<meta property="og:title" content="工具图鉴 · Tools — AI Atlas">
+<meta property="og:description" content="编程 Agent 的形态、价格、自主性与适用场景，按类别归档。">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%228%22%20fill%3D%22%2308090b%22%2F%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%225%22%20fill%3D%22%234da3ff%22%2F%3E%3C%2Fsvg%3E">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../"><span class="brand__dot" aria-hidden="true"></span>AI Atlas<span class="brand__zh">AI 图鉴</span></a>
+  <nav class="nav" aria-label="主导航">
+    <a class="" href="../models/">模型图鉴</a><a class="is-active" aria-current="page" href="../tools/">工具图鉴</a><span class="is-planned">技术笔记</span><span class="is-planned">工作流</span>
+    <a class="nav__gh" href="https://github.com/jiaqiLv/AI-Atlas" target="_blank" rel="noreferrer">GitHub ↗</a>
+  </nav>
+</header>
+<main>
+<header class="page-head">
+  <p class="eyebrow"><a href="../">AI Atlas</a><span class="sep">/</span>Tools</p>
+  <h1>工具图鉴</h1>
+  <p class="lede">编程 Agent 的形态、价格、自主性与适用场景，按类别归档。</p>
+  <p class="meta-line">31 个工具 · 5 类别</p>
+</header>
+<section class="chart-wrap" id="map" aria-label="工具图鉴图表">
+  <p class="chart__hint">图表较宽，可左右滑动查看完整内容 →</p>
+  <figure class="chart">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 1076" width="1240" height="1076" font-family="-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue','PingFang SC','Noto Sans SC','Noto Sans CJK SC',sans-serif" role="img" aria-label="编程 Agent 类别与入门月费分布图">
+<rect width="1240" height="1076" fill="#ffffff"/>
+<text x="88" y="56" font-size="30" font-weight="600" letter-spacing="-0.6" fill="#1d1d1f">编程 Agent 价格地图</text>
+<text x="88" y="88" font-size="13.5" fill="#6e6e73">按类别看入门成本：同一行是同一类工具，越靠右越贵；左侧是免费或自托管。</text>
+<text x="88" y="112" font-size="11.5" fill="#86868b">圆环颜色区分开源程度，圆点越大自主性越高（L3 → L5）；价格为 2026-12 官方起步月费。</text>
+<circle cx="960" cy="52" r="5.5" fill="none" stroke="#0a7d4f" stroke-width="2"/>
+<text x="971" y="56" font-size="12" fill="#424245">开源</text>
+<circle cx="1017" cy="52" r="5.5" fill="none" stroke="#a05a00" stroke-width="2"/>
+<text x="1028" y="56" font-size="12" fill="#424245">源码可用</text>
+<circle cx="1098" cy="52" r="5.5" fill="none" stroke="#0071e3" stroke-width="2"/>
+<text x="1109" y="56" font-size="12" fill="#424245">闭源</text>
+<text x="1184" y="132" font-size="11.5" text-anchor="end" fill="#86868b">起步月费（USD / 月，对数刻度）</text>
+<line x1="330.0" y1="158" x2="330.0" y2="1016" stroke="#f2f2f5" stroke-width="1"/>
+<text x="330.0" y="150" font-size="11" text-anchor="middle" fill="#86868b">8</text>
+<line x1="434.0" y1="158" x2="434.0" y2="1016" stroke="#f2f2f5" stroke-width="1"/>
+<text x="434.0" y="150" font-size="11" text-anchor="middle" fill="#86868b">10</text>
+<line x1="622.9" y1="158" x2="622.9" y2="1016" stroke="#f2f2f5" stroke-width="1"/>
+<text x="622.9" y="150" font-size="11" text-anchor="middle" fill="#86868b">15</text>
+<line x1="757.0" y1="158" x2="757.0" y2="1016" stroke="#f2f2f5" stroke-width="1"/>
+<text x="757.0" y="150" font-size="11" text-anchor="middle" fill="#86868b">20</text>
+<line x1="946.0" y1="158" x2="946.0" y2="1016" stroke="#f2f2f5" stroke-width="1"/>
+<text x="946.0" y="150" font-size="11" text-anchor="middle" fill="#86868b">30</text>
+<line x1="1184.0" y1="158" x2="1184.0" y2="1016" stroke="#f2f2f5" stroke-width="1"/>
+<text x="1184.0" y="150" font-size="11" text-anchor="middle" fill="#86868b">50</text>
+<line x1="88" y1="158" x2="1184" y2="158" stroke="#d2d2d7" stroke-width="1"/>
+<line x1="292" y1="158" x2="292" y2="1016" stroke="#e8e8ed" stroke-width="1"/>
+<text x="190" y="150" font-size="11" text-anchor="middle" fill="#86868b">免费 / 自托管</text>
+<line x1="88" y1="176" x2="1184" y2="176" stroke="#e8e8ed" stroke-width="1"/>
+<text x="88" y="200" font-size="13" font-weight="600" fill="#1d1d1f">终端 Agent</text>
+<text x="167.68" y="200" font-size="11.5" fill="#86868b">12 个 · 7 个免费</text>
+<line x1="88" y1="408" x2="1184" y2="408" stroke="#e8e8ed" stroke-width="1"/>
+<text x="88" y="432" font-size="13" font-weight="600" fill="#1d1d1f">IDE / 编辑器</text>
+<text x="180.68" y="432" font-size="11.5" fill="#86868b">9 个 · 1 个免费</text>
+<line x1="88" y1="640" x2="1184" y2="640" stroke="#e8e8ed" stroke-width="1"/>
+<text x="88" y="664" font-size="13" font-weight="600" fill="#1d1d1f">云端自主</text>
+<text x="150" y="664" font-size="11.5" fill="#86868b">4 个 · 1 个免费</text>
+<line x1="88" y1="780" x2="1184" y2="780" stroke="#e8e8ed" stroke-width="1"/>
+<text x="88" y="804" font-size="13" font-weight="600" fill="#1d1d1f">应用生成</text>
+<text x="150" y="804" font-size="11.5" fill="#86868b">4 个</text>
+<line x1="88" y1="920" x2="1184" y2="920" stroke="#e8e8ed" stroke-width="1"/>
+<text x="88" y="944" font-size="13" font-weight="600" fill="#1d1d1f">企业平台</text>
+<text x="150" y="944" font-size="11.5" fill="#86868b">2 个</text>
+<g class="pt"><title>Aider · L3 · 多步任务 · 免费（开源）；推理按量</title>
+<circle cx="126" cy="230" r="9.5" fill="#0a7d4f" fill-opacity="0.08" stroke="#0a7d4f" stroke-width="2"/>
+<text x="126" y="251.5" font-size="10" text-anchor="middle" fill="#ffffff" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" aria-hidden="true">Aider</text>
+<text x="126" y="251.5" font-size="10" text-anchor="middle" fill="#1d1d1f">Aider</text>
+</g>
+<g class="pt"><title>Cline · L4 · 长任务 · 免费（开源）；推理按量</title>
+<circle cx="198" cy="230" r="12" fill="#0a7d4f" fill-opacity="0.08" stroke="#0a7d4f" stroke-width="2"/>
+<text x="198" y="254" font-size="10" text-anchor="middle" fill="#ffffff" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" aria-hidden="true">Cline</text>
+<text x="198" y="254" font-size="10" text-anchor="middle" fill="#1d1d1f">Cline</text>
+</g>
+<g class="pt"><title>Crush · L4 · 长任务 · 免费（源码可用）；Hyper $20/月</title>
+<circle cx="126" cy="278" r="12" fill="#a05a00" fill-opacity="0.08" stroke="#a05a00" stroke-width="2"/>
+<text x="126" y="302" font-size="10" text-anchor="middle" fill="#ffffff" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" aria-hidden="true">Crush</text>
+<text x="126" y="302" font-size="10" text-anchor="middle" fill="#1d1d1f">Crush</text>
+</g>
+<g class="pt"><title>Gemini CLI · L4 · 长任务 · 免费（1000 次/天）；AI Pro 约 $20/月</title>
+<circle cx="198" cy="278" r="12" fill="#0a7d4f" fill-opacity="0.08" stroke="#0a7d4f" stroke-width="2"/>
+<text x="198" y="302" font-size="10" text-anchor="middle" fill="#ffffff" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" aria-hidden="true">Gemini CLI</text>
+<text x="198" y="302" font-size="10" text-anchor="middle" fill="#1d1d1f">Gemini CLI</text>
+</g>
+<g class="pt"><title>Goose · L4 · 长任务 · 免费（开源）；模型用量另计</title>
+<circle cx="126" cy="326" r="12" fill="#0a7d4f" fill-opacity="0.08" stroke="#0a7d4f" stroke-width="2"/>
+<text x="126" y="350" font-size="10" text-anchor="middle" fill="#ffffff" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" aria-hidden="true">Goose</text>
+<text x="126" y="350" font-size="10" text-anchor="middle" fill="#1d1d1f">Goose</text>
+</g>
+<g class="pt"><title>Kilo Code · L4 · 长任务 · 免费（开源）；Pass $19/月起</title>
+<circle cx="198" cy="326" r="12" fill="#0a7d4f" fill-opacity="0.08" stroke="#0a7d4f" stroke-width="2"/>
+<text x="198" y="350" font-size="10" text-anchor="middle" fill="#ffffff" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" aria-hidden="true">Kilo Code</text>
+<text x="198" y="350" font-size="10" text-anchor="middle" fill="#1d1d1f">Kilo Code</text>
+</g>
+<g class="pt"><title>OpenCode · L4 · 长任务 · 免费（开源）；Go $10/月；推理另计</title>
+<circle cx="126" cy="374" r="12" fill="#0a7d4f" fill-opacity="0.08" stroke="#0a7d4f" stroke-width="2"/>
+<text x="126" y="398" font-size="10" text-anchor="middle" fill="#ffffff" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" aria-hidden="true">OpenCode</text>
+<text x="126" y="398" font-size="10" text-anchor="middle" fill="#1d1d1f">OpenCode</text>
+</g>
+<g class="pt"><title>Google Antigravity · L5 · 无人值守 · 免费档；Google AI Pro / Ultra</title>
+<circle cx="126" cy="462" r="14.5" fill="#0071e3" fill-opacity="0.08" stroke="#0071e3" stroke-width="2"/>
+<text x="126" y="488.5" font-size="10" text-anchor="middle" fill="#ffffff" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" aria-hidden="true">Google Antigravity</text>
+<text x="126" y="488.5" font-size="10" text-anchor="middle" fill="#1d1d1f">Google Antigravity</text>
+</g>
+<g class="pt"><title>OpenHands · L5 · 无人值守 · 免费（自托管）；Teams $500/月</title>
+<circle cx="126" cy="694" r="14.5" fill="#0a7d4f" fill-opacity="0.08" stroke="#0a7d4f" stroke-width="2"/>
+<text x="126" y="720.5" font-size="10" text-anchor="middle" fill="#ffffff" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" aria-hidden="true">OpenHands</text>
+<text x="126" y="720.5" font-size="10" text-anchor="middle" fill="#1d1d1f">OpenHands</text>
+</g>
+<g class="pt"><title>OpenAI Codex · L5 · 无人值守 · 含于 ChatGPT（$0 / $8 / $20 / $100+）</title>
+<circle cx="330.0" cy="236" r="14.5" fill="#0071e3" fill-opacity="0.08" stroke="#0071e3" stroke-width="2"/>
+<text x="330.0" y="262.5" font-size="10.5" text-anchor="middle" fill="#ffffff" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" aria-hidden="true">OpenAI Codex</text>
+<text x="330.0" y="262.5" font-size="10.5" text-anchor="middle" fill="#1d1d1f">OpenAI Codex</text>
+</g>
+<g class="pt"><title>GitHub Copilot CLI · L4 · 长任务 · 含于 Copilot（$0 / $10 / $39 / $100）</title>
+<circle cx="434.0" cy="236" r="12" fill="#0071e3" fill-opacity="0.08" stroke="#0071e3" stroke-width="2"/>
+<text x="434.0" y="260" font-size="10.5" text-anchor="middle" fill="#ffffff" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" aria-hidden="true">GitHub Copilot CLI</text>
+<text x="434.0" y="260" font-size="10.5" text-anchor="middle" fill="#1d1d1f">GitHub Copilot CLI</text>
+</g>
+<g class="pt"><title>Amp · L5 · 无人值守 · 免费（BYOK）；Individual $20/月</title>
+<circle cx="757.0" cy="236" r="14.5" fill="#0071e3" fill-opacity="0.08" stroke="#0071e3" stroke-width="2"/>
+<text x="757.0" y="262.5" font-size="10.5" text-anchor="middle" fill="#ffffff" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" aria-hidden="true">Amp</text>
+<text x="757.0" y="262.5" font-size="10.5" text-anchor="middle" fill="#1d1d1f">Amp</text>
+</g>
+<g class="pt"><title>Claude Code · L4 · 长任务 · $20 / $100 / $200 每月（含 Claude 订阅）</title>
+<circle cx="757.0" cy="282" r="12" fill="#0071e3" fill-opacity="0.08" stroke="#0071e3" stroke-width="2"/>
+<text x="757.0" y="306" font-size="10.5" text-anchor="middle" fill="#ffffff" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" aria-hidden="true">Claude Code</text>
+<text x="757.0" y="306" font-size="10.5" text-anchor="middle" fill="#1d1d1f">Claude Code</text>
+</g>
+<g class="pt"><title>Warp · L5 · 无人值守 · 免费；Build $20/月；Max $200/月</title>
+<circle cx="757.0" cy="328" r="14.5" fill="#0071e3" fill-opacity="0.08" stroke="#0071e3" stroke-width="2"/>
+<text x="757.0" y="354.5" font-size="10.5" text-anchor="middle" fill="#ffffff" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" aria-hidden="true">Warp</text>
+<text x="757.0" y="354.5" font-size="10.5" text-anchor="middle" fill="#1d1d1f">Warp</text>
+</g>
+<g class="pt"><title>Cursor · L5 · 无人值守 · Free；Plus $8；Premium $30；Super $100；Ultra $200</title>
+<circle cx="330.0" cy="468" r="14.5" fill="#0071e3" fill-opacity="0.08" stroke="#0071e3" stroke-width="2"/>
+<text x="330.0" y="494.5" font-size="10.5" text-anchor="middle" fill="#ffffff" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" aria-hidden="true">Cursor</text>
+<text x="330.0" y="494.5" font-size="10.5" text-anchor="middle" fill="#1d1d1f">Cursor</text>
+</g>
+<g class="pt"><title>Trae · L4 · 长任务 · Free；Lite $8；Pro $20；Pro+ $60；Ultra $200</title>
+<circle cx="330.0" cy="514" r="12" fill="#0071e3" fill-opacity="0.08" stroke="#0071e3" stroke-width="2"/>
+<text x="330.0" y="538" font-size="10.5" text-anchor="middle" fill="#ffffff" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" aria-hidden="true">Trae</text>
+<text x="330.0" y="538" font-size="10.5" text-anchor="middle" fill="#1d1d1f">Trae</text>
+</g>
+<g class="pt"><title>CodeBuddy · L4 · 长任务 · Free；Pro $10/月（国内 ¥99 起）</title>
+<circle cx="434.0" cy="468" r="12" fill="#0071e3" fill-opacity="0.08" stroke="#0071e3" stroke-width="2"/>
+<text x="434.0" y="492" font-size="10.5" text-anchor="middle" fill="#ffffff" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" aria-hidden="true">CodeBuddy</text>
+<text x="434.0" y="492" font-size="10.5" text-anchor="middle" fill="#1d1d1f">CodeBuddy</text>
+</g>
+<g class="pt"><title>JetBrains Junie · L3 · 多步任务 · AI Pro $10/月；Ultimate $30/月</title>
+<circle cx="434.0" cy="514" r="9.5" fill="#0071e3" fill-opacity="0.08" stroke="#0071e3" stroke-width="2"/>
+<text x="434.0" y="535.5" font-size="10.5" text-anchor="middle" fill="#ffffff" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" aria-hidden="true">JetBrains Junie</text>
+<text x="434.0" y="535.5" font-size="10.5" text-anchor="middle" fill="#1d1d1f">JetBrains Junie</text>
+</g>
+<g class="pt"><title>Qoder · L5 · 无人值守 · Free；Lite $10；Pro $20；Pro+ $60；Ultra $200</title>
+<circle cx="434.0" cy="560" r="14.5" fill="#0071e3" fill-opacity="0.08" stroke="#0071e3" stroke-width="2"/>
+<text x="434.0" y="586.5" font-size="10.5" text-anchor="middle" fill="#ffffff" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" aria-hidden="true">Qoder</text>
+<text x="434.0" y="586.5" font-size="10.5" text-anchor="middle" fill="#1d1d1f">Qoder</text>
+</g>
+<g class="pt"><title>Zed · L3 · 多步任务 · 免费；Pro $10/月</title>
+<circle cx="434.0" cy="606" r="9.5" fill="#0a7d4f" fill-opacity="0.08" stroke="#0a7d4f" stroke-width="2"/>
+<text x="434.0" y="627.5" font-size="10.5" text-anchor="middle" fill="#ffffff" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" aria-hidden="true">Zed</text>
+<text x="434.0" y="627.5" font-size="10.5" text-anchor="middle" fill="#1d1d1f">Zed</text>
+</g>
+<g class="pt"><title>Kiro · L4 · 长任务 · Free；Pro $20；Pro+ $40；Pro Max $100；Power $200</title>
+<circle cx="757.0" cy="468" r="12" fill="#0071e3" fill-opacity="0.08" stroke="#0071e3" stroke-width="2"/>
+<text x="757.0" y="492" font-size="10.5" text-anchor="middle" fill="#ffffff" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" aria-hidden="true">Kiro</text>
+<text x="757.0" y="492" font-size="10.5" text-anchor="middle" fill="#1d1d1f">Kiro</text>
+</g>
+<g class="pt"><title>Windsurf · L5 · 无人值守 · Free；Pro $20；Max $200；Teams $80</title>
+<circle cx="757.0" cy="514" r="14.5" fill="#0071e3" fill-opacity="0.08" stroke="#0071e3" stroke-width="2"/>
+<text x="757.0" y="540.5" font-size="10.5" text-anchor="middle" fill="#ffffff" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" aria-hidden="true">Windsurf</text>
+<text x="757.0" y="540.5" font-size="10.5" text-anchor="middle" fill="#1d1d1f">Windsurf</text>
+</g>
+<g class="pt"><title>GitHub Copilot 云端代理 · L5 · 无人值守 · 含于 Copilot Pro $10 起</title>
+<circle cx="434.0" cy="700" r="14.5" fill="#0071e3" fill-opacity="0.08" stroke="#0071e3" stroke-width="2"/>
+<text x="434.0" y="726.5" font-size="10.5" text-anchor="middle" fill="#ffffff" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" aria-hidden="true">GitHub Copilot 云端代理</text>
+<text x="434.0" y="726.5" font-size="10.5" text-anchor="middle" fill="#1d1d1f">GitHub Copilot 云端代理</text>
+</g>
+<g class="pt"><title>Devin · L5 · 无人值守 · Free；Pro $20；Max $200；Teams $80</title>
+<circle cx="757.0" cy="700" r="14.5" fill="#0071e3" fill-opacity="0.08" stroke="#0071e3" stroke-width="2"/>
+<text x="757.0" y="726.5" font-size="10.5" text-anchor="middle" fill="#ffffff" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" aria-hidden="true">Devin</text>
+<text x="757.0" y="726.5" font-size="10.5" text-anchor="middle" fill="#1d1d1f">Devin</text>
+</g>
+<g class="pt"><title>Factory Droid · L5 · 无人值守 · Free（BYOK）；Pro $20；Max $200</title>
+<circle cx="757.0" cy="746" r="14.5" fill="#0071e3" fill-opacity="0.08" stroke="#0071e3" stroke-width="2"/>
+<text x="757.0" y="772.5" font-size="10.5" text-anchor="middle" fill="#ffffff" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" aria-hidden="true">Factory Droid</text>
+<text x="757.0" y="772.5" font-size="10.5" text-anchor="middle" fill="#1d1d1f">Factory Droid</text>
+</g>
+<g class="pt"><title>Replit Agent · L5 · 无人值守 · Free；Core $20/月；Teams $100/月</title>
+<circle cx="757.0" cy="840" r="14.5" fill="#0071e3" fill-opacity="0.08" stroke="#0071e3" stroke-width="2"/>
+<text x="757.0" y="866.5" font-size="10.5" text-anchor="middle" fill="#ffffff" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" aria-hidden="true">Replit Agent</text>
+<text x="757.0" y="866.5" font-size="10.5" text-anchor="middle" fill="#1d1d1f">Replit Agent</text>
+</g>
+<g class="pt"><title>Bolt.new · L4 · 长任务 · Free；Pro $25/月；Teams $30/席</title>
+<circle cx="861.0" cy="840" r="12" fill="#0071e3" fill-opacity="0.08" stroke="#0071e3" stroke-width="2"/>
+<text x="861.0" y="864" font-size="10.5" text-anchor="middle" fill="#ffffff" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" aria-hidden="true">Bolt.new</text>
+<text x="861.0" y="864" font-size="10.5" text-anchor="middle" fill="#1d1d1f">Bolt.new</text>
+</g>
+<g class="pt"><title>Lovable · L4 · 长任务 · Free；Pro $25/月；Business $50/月</title>
+<circle cx="861.0" cy="886" r="12" fill="#0071e3" fill-opacity="0.08" stroke="#0071e3" stroke-width="2"/>
+<text x="861.0" y="910" font-size="10.5" text-anchor="middle" fill="#ffffff" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" aria-hidden="true">Lovable</text>
+<text x="861.0" y="910" font-size="10.5" text-anchor="middle" fill="#1d1d1f">Lovable</text>
+</g>
+<g class="pt"><title>v0 · L4 · 长任务 · Free；Plus $30/月；Business $100/席</title>
+<circle cx="946.0" cy="840" r="12" fill="#0071e3" fill-opacity="0.08" stroke="#0071e3" stroke-width="2"/>
+<text x="946.0" y="864" font-size="10.5" text-anchor="middle" fill="#ffffff" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" aria-hidden="true">v0</text>
+<text x="946.0" y="864" font-size="10.5" text-anchor="middle" fill="#1d1d1f">v0</text>
+</g>
+<g class="pt"><title>Augment Code · L5 · 无人值守 · Standard $20/团队；Business $100/团队</title>
+<circle cx="757.0" cy="980" r="14.5" fill="#0071e3" fill-opacity="0.08" stroke="#0071e3" stroke-width="2"/>
+<text x="757.0" y="1006.5" font-size="10.5" text-anchor="middle" fill="#ffffff" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" aria-hidden="true">Augment Code</text>
+<text x="757.0" y="1006.5" font-size="10.5" text-anchor="middle" fill="#1d1d1f">Augment Code</text>
+</g>
+<g class="pt"><title>Tabnine · L4 · 长任务 · $39/席起（年付）；Agentic $59/席</title>
+<circle cx="1068.2" cy="980" r="12" fill="#0071e3" fill-opacity="0.08" stroke="#0071e3" stroke-width="2"/>
+<text x="1068.2" y="1004" font-size="10.5" text-anchor="middle" fill="#ffffff" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" aria-hidden="true">Tabnine</text>
+<text x="1068.2" y="1004" font-size="10.5" text-anchor="middle" fill="#1d1d1f">Tabnine</text>
+</g>
+<text x="88" y="1052" font-size="10.5" fill="#86868b">价格为 2026-12 官方个人版或团队起步月费（USD/月）；免费指工具本身不收费，模型用量通常另计。</text>
+</svg>
+  </figure>
+  <p class="chart__caption">共 31 个工具；左侧为免费或自托管，圆点越大自主性越高。</p>
+</section>
+<div class="note"><p>价格核对于 2026-12-02，为个人版或团队起步月费；免费指工具本身不收费，模型用量通常另计。已退场：Roo Code（2026-05 停运）、Continue（2026-06 被 Cursor 收购并归档）、iFlow CLI（2026-04 关停，迁移至 Qoder）。</p></div>
+
+<section class="sec sec--group">
+  <div class="sec__head"><h2>终端 Agent</h2><p>12 个工具</p></div>
+  <ol class="rows"><li>
+  <a class="row" href="./opencode/">
+    <span class="row__i">01</span>
+    <span class="row__label">OpenCode</span>
+    <span class="row__role">CLI · 桌面 · Web · 免费（开源）；Go $10/月；推理另计 · L4 · 长任务</span>
+    <span class="row__line">开源、模型无关的终端 Agent，把选择权留给模型和供应商。</span>
+  </a>
+</li>
+<li>
+  <a class="row" href="./claude-code/">
+    <span class="row__i">02</span>
+    <span class="row__label">Claude Code</span>
+    <span class="row__role">CLI · IDE · 桌面 · Web · $20 / $100 / $200 每月（含 Claude 订阅） · L4 · 长任务</span>
+    <span class="row__line">Anthropic 的终端优先 Agent，强在长上下文、子 Agent 与 hooks 工程化。</span>
+  </a>
+</li>
+<li>
+  <a class="row" href="./codex/">
+    <span class="row__i">03</span>
+    <span class="row__label">OpenAI Codex</span>
+    <span class="row__role">CLI · IDE · 桌面 · 云端 · 含于 ChatGPT（$0 / $8 / $20 / $100+） · L5 · 无人值守</span>
+    <span class="row__line">OpenAI 的本地 + 云端一体 Agent，ChatGPT 订阅内直接用。</span>
+  </a>
+</li>
+<li>
+  <a class="row" href="./gemini-cli/">
+    <span class="row__i">04</span>
+    <span class="row__label">Gemini CLI</span>
+    <span class="row__role">CLI · 免费（1000 次/天）；AI Pro 约 $20/月 · L4 · 长任务</span>
+    <span class="row__line">Google 的开源终端 Agent，免费额度大方，长上下文是默认能力。</span>
+  </a>
+</li>
+<li>
+  <a class="row" href="./copilot-cli/">
+    <span class="row__i">05</span>
+    <span class="row__label">GitHub Copilot CLI</span>
+    <span class="row__role">CLI · IDE · GitHub · 含于 Copilot（$0 / $10 / $39 / $100） · L4 · 长任务</span>
+    <span class="row__line">GitHub 官方终端 Agent，和 Issue、PR、Actions 天然连在一起。</span>
+  </a>
+</li>
+<li>
+  <a class="row" href="./cline/">
+    <span class="row__i">06</span>
+    <span class="row__label">Cline</span>
+    <span class="row__role">VS Code · JetBrains · CLI · 免费（开源）；推理按量 · L4 · 长任务</span>
+    <span class="row__line">开源 IDE Agent 的代表，Plan / Act 分离，BYOK 成本透明。</span>
+  </a>
+</li>
+<li>
+  <a class="row" href="./kilo-code/">
+    <span class="row__i">07</span>
+    <span class="row__label">Kilo Code</span>
+    <span class="row__role">VS Code · JetBrains · CLI · 免费（开源）；Pass $19/月起 · L4 · 长任务</span>
+    <span class="row__line">把多种 Agent 模式装进一个开源扩展，适合按任务切换策略。</span>
+  </a>
+</li>
+<li>
+  <a class="row" href="./aider/">
+    <span class="row__i">08</span>
+    <span class="row__label">Aider</span>
+    <span class="row__role">CLI · 免费（开源）；推理按量 · L3 · 多步任务</span>
+    <span class="row__line">最「Unix」的配对编程工具：git 原生、终端优先、可接几乎任何模型。</span>
+  </a>
+</li>
+<li>
+  <a class="row" href="./amp/">
+    <span class="row__i">09</span>
+    <span class="row__label">Amp</span>
+    <span class="row__role">CLI · 编辑器 · 云端 · 免费（BYOK）；Individual $20/月 · L5 · 无人值守</span>
+    <span class="row__line">Sourcegraph 系的 Agent，把云端 Orb 和自带订阅结合，按机器时间收费。</span>
+  </a>
+</li>
+<li>
+  <a class="row" href="./warp/">
+    <span class="row__i">10</span>
+    <span class="row__label">Warp</span>
+    <span class="row__role">终端 · CLI · 云端 · 免费；Build $20/月；Max $200/月 · L5 · 无人值守</span>
+    <span class="row__line">把终端本身做成 Agent 平台，本地与云端 Agent 共用一套账。</span>
+  </a>
+</li>
+<li>
+  <a class="row" href="./goose/">
+    <span class="row__i">11</span>
+    <span class="row__label">Goose</span>
+    <span class="row__role">桌面 · CLI · 免费（开源）；模型用量另计 · L4 · 长任务</span>
+    <span class="row__line">Block 发起、Linux 基金会托管的本地 Agent，桌面 + CLI，模型与 MCP 全开放。</span>
+  </a>
+</li>
+<li>
+  <a class="row" href="./crush/">
+    <span class="row__i">12</span>
+    <span class="row__label">Crush</span>
+    <span class="row__role">CLI · 免费（源码可用）；Hyper $20/月 · L4 · 长任务</span>
+    <span class="row__line">Charm 的终端 Agent，Go 编写、启动快，走源码可用许可。</span>
+  </a>
+</li></ol>
+</section>
+<section class="sec sec--group">
+  <div class="sec__head"><h2>IDE / 编辑器</h2><p>9 个工具</p></div>
+  <ol class="rows"><li>
+  <a class="row" href="./cursor/">
+    <span class="row__i">01</span>
+    <span class="row__label">Cursor</span>
+    <span class="row__role">IDE · 云端 · Free；Plus $8；Premium $30；Super $100；Ultra $200 · L5 · 无人值守</span>
+    <span class="row__line">最完整的 AI IDE，云端 Agent、Bugbot 与多模型把「写—审—跑」闭环。</span>
+  </a>
+</li>
+<li>
+  <a class="row" href="./windsurf/">
+    <span class="row__i">02</span>
+    <span class="row__label">Windsurf</span>
+    <span class="row__role">IDE · 云端 · Free；Pro $20；Max $200；Teams $80 · L5 · 无人值守</span>
+    <span class="row__line">Cognition 把 Windsurf 和 Devin 合成一套：本地 IDE + 云端 Agent 同订阅。</span>
+  </a>
+</li>
+<li>
+  <a class="row" href="./antigravity/">
+    <span class="row__i">03</span>
+    <span class="row__label">Google Antigravity</span>
+    <span class="row__role">桌面 · CLI · IDE 扩展 · 免费档；Google AI Pro / Ultra · L5 · 无人值守</span>
+    <span class="row__line">Google 的 Agent-first 工作台：没有传统 IDE 也能管一群 Agent。</span>
+  </a>
+</li>
+<li>
+  <a class="row" href="./kiro/">
+    <span class="row__i">04</span>
+    <span class="row__label">Kiro</span>
+    <span class="row__role">IDE · CLI · Web · Free；Pro $20；Pro+ $40；Pro Max $100；Power $200 · L4 · 长任务</span>
+    <span class="row__line">AWS 的规格驱动 IDE：先写 requirements / design / tasks，再让 Agent 执行。</span>
+  </a>
+</li>
+<li>
+  <a class="row" href="./junie/">
+    <span class="row__i">05</span>
+    <span class="row__label">JetBrains Junie</span>
+    <span class="row__role">JetBrains IDE · AI Pro $10/月；Ultimate $30/月 · L3 · 多步任务</span>
+    <span class="row__line">JetBrains 官方 Agent，深度嵌进 IntelliJ 系 IDE 的项目模型。</span>
+  </a>
+</li>
+<li>
+  <a class="row" href="./zed/">
+    <span class="row__i">06</span>
+    <span class="row__label">Zed</span>
+    <span class="row__role">编辑器 · 免费；Pro $10/月 · L3 · 多步任务</span>
+    <span class="row__line">Rust 写的高性能编辑器，用 ACP 把外部 Agent 接进来。</span>
+  </a>
+</li>
+<li>
+  <a class="row" href="./trae/">
+    <span class="row__i">07</span>
+    <span class="row__label">Trae</span>
+    <span class="row__role">IDE · 云端 · Free；Lite $8；Pro $20；Pro+ $60；Ultra $200 · L4 · 长任务</span>
+    <span class="row__line">字节的 AI IDE，SOLO 模式把「一个人做完一个项目」做成产品。</span>
+  </a>
+</li>
+<li>
+  <a class="row" href="./qoder/">
+    <span class="row__i">08</span>
+    <span class="row__label">Qoder</span>
+    <span class="row__role">IDE · CLI · 云端 · 移动 · Free；Lite $10；Pro $20；Pro+ $60；Ultra $200 · L5 · 无人值守</span>
+    <span class="row__line">阿里系 Agent 平台，Repo Wiki + Quest + 云端 Agent 组合完整。</span>
+  </a>
+</li>
+<li>
+  <a class="row" href="./codebuddy/">
+    <span class="row__i">09</span>
+    <span class="row__label">CodeBuddy</span>
+    <span class="row__role">IDE · CLI · 桌面 · Free；Pro $10/月（国内 ¥99 起） · L4 · 长任务</span>
+    <span class="row__line">腾讯的 AI IDE + CLI，国内版与企业协作能力是主场。</span>
+  </a>
+</li></ol>
+</section>
+<section class="sec sec--group">
+  <div class="sec__head"><h2>云端自主</h2><p>4 个工具</p></div>
+  <ol class="rows"><li>
+  <a class="row" href="./devin/">
+    <span class="row__i">01</span>
+    <span class="row__label">Devin</span>
+    <span class="row__role">云端 · Free；Pro $20；Max $200；Teams $80 · L5 · 无人值守</span>
+    <span class="row__line">云端自主 Agent 的标杆：给一个任务，它在 VM 里自己跑完并开 PR。</span>
+  </a>
+</li>
+<li>
+  <a class="row" href="./copilot-cloud/">
+    <span class="row__i">02</span>
+    <span class="row__label">GitHub Copilot 云端代理</span>
+    <span class="row__role">云端 · GitHub · 含于 Copilot Pro $10 起 · L5 · 无人值守</span>
+    <span class="row__line">GitHub 原生云端 Agent：把 issue 指派给 Copilot，回来就是一个 PR。</span>
+  </a>
+</li>
+<li>
+  <a class="row" href="./openhands/">
+    <span class="row__i">03</span>
+    <span class="row__label">OpenHands</span>
+    <span class="row__role">云端 · 自托管 · 免费（自托管）；Teams $500/月 · L5 · 无人值守</span>
+    <span class="row__line">MIT 开源的云端 Agent 平台，可自托管，也能接任意模型和 Agent。</span>
+  </a>
+</li>
+<li>
+  <a class="row" href="./factory/">
+    <span class="row__i">04</span>
+    <span class="row__label">Factory Droid</span>
+    <span class="row__role">CLI · 桌面 · SDK · 云端 · Free（BYOK）；Pro $20；Max $200 · L5 · 无人值守</span>
+    <span class="row__line">Droid 把 CLI、桌面、SDK 和云端 Missions 做成一套「软件工厂」。</span>
+  </a>
+</li></ol>
+</section>
+<section class="sec sec--group">
+  <div class="sec__head"><h2>应用生成</h2><p>4 个工具</p></div>
+  <ol class="rows"><li>
+  <a class="row" href="./replit/">
+    <span class="row__i">01</span>
+    <span class="row__label">Replit Agent</span>
+    <span class="row__role">云端 · 浏览器 IDE · Free；Core $20/月；Teams $100/月 · L5 · 无人值守</span>
+    <span class="row__line">从一句话到可部署的全栈应用，Agent 直接把开发、数据库、托管串起来。</span>
+  </a>
+</li>
+<li>
+  <a class="row" href="./bolt/">
+    <span class="row__i">02</span>
+    <span class="row__label">Bolt.new</span>
+    <span class="row__role">云端 · 浏览器 · Free；Pro $25/月；Teams $30/席 · L4 · 长任务</span>
+    <span class="row__line">StackBlitz 的浏览器全栈生成器，WebContainer 里直接跑 Node。</span>
+  </a>
+</li>
+<li>
+  <a class="row" href="./lovable/">
+    <span class="row__i">03</span>
+    <span class="row__label">Lovable</span>
+    <span class="row__role">云端 · 浏览器 · Free；Pro $25/月；Business $50/月 · L4 · 长任务</span>
+    <span class="row__line">面向产品原型的全栈生成器，强在 UI 与 Supabase 集成。</span>
+  </a>
+</li>
+<li>
+  <a class="row" href="./v0/">
+    <span class="row__i">04</span>
+    <span class="row__label">v0</span>
+    <span class="row__role">云端 · 浏览器 · Free；Plus $30/月；Business $100/席 · L4 · 长任务</span>
+    <span class="row__line">Vercel 的生成式 UI 工具，从提示词到 Next.js 页面再到部署一条线。</span>
+  </a>
+</li></ol>
+</section>
+<section class="sec sec--group">
+  <div class="sec__head"><h2>企业平台</h2><p>2 个工具</p></div>
+  <ol class="rows"><li>
+  <a class="row" href="./augment/">
+    <span class="row__i">01</span>
+    <span class="row__label">Augment Code</span>
+    <span class="row__role">IDE · CLI · 云端 · Standard $20/团队；Business $100/团队 · L5 · 无人值守</span>
+    <span class="row__line">面向团队的企业级 Agent：Context Engine + Cosmos 云端算力，按团队一口价。</span>
+  </a>
+</li>
+<li>
+  <a class="row" href="./tabnine/">
+    <span class="row__i">02</span>
+    <span class="row__label">Tabnine</span>
+    <span class="row__role">IDE · CLI · $39/席起（年付）；Agentic $59/席 · L4 · 长任务</span>
+    <span class="row__line">老牌企业补全与 Agent 平台，强在私有化、气隙部署与合规。</span>
+  </a>
+</li></ol>
+</section>
+</main>
+<footer class="foot">
+  <p>AI Atlas · AI 图鉴 — A living map of models, tools, techniques and workflows.</p>
+  <nav aria-label="外部链接">
+    <span>更新于 2026-12-02</span>
+    <a href="https://github.com/jiaqiLv/AI-Atlas" target="_blank" rel="noreferrer">GitHub ↗</a>
+  </nav>
+</footer>
+</body>
+</html>

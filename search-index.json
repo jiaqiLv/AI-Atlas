@@ -1,0 +1,355 @@
+{
+  "updated": "2026-12-02",
+  "items": [
+    {
+      "section": "models",
+      "sectionTitle": "模型图鉴",
+      "name": "DeepSeek V4 Pro",
+      "summary": "DeepSeek 的旗舰推理模型，长上下文与复杂任务为主场景。",
+      "url": "models/deepseek-v4-pro/"
+    },
+    {
+      "section": "models",
+      "sectionTitle": "模型图鉴",
+      "name": "DeepSeek V4.1 Flash",
+      "summary": "低价高并发的轻量档，适合日常对话与大批量处理。",
+      "url": "models/deepseek-v4-1-flash/"
+    },
+    {
+      "section": "models",
+      "sectionTitle": "模型图鉴",
+      "name": "GLM-5.3",
+      "summary": "智谱旗舰通用模型，中文任务与工具调用表现均衡。",
+      "url": "models/glm-5-3/"
+    },
+    {
+      "section": "models",
+      "sectionTitle": "模型图鉴",
+      "name": "GLM-5.3-Flash",
+      "summary": "GLM-5.3 的轻量版本，1M 上下文、价格压到旗舰的十分之一。",
+      "url": "models/glm-5-3-flash/"
+    },
+    {
+      "section": "models",
+      "sectionTitle": "模型图鉴",
+      "name": "Qwen3.8 Max",
+      "summary": "通义千问旗舰，多模态与长上下文兼顾。",
+      "url": "models/qwen3-8-max/"
+    },
+    {
+      "section": "models",
+      "sectionTitle": "模型图鉴",
+      "name": "Qwen3.8 Flash",
+      "summary": "通义千问轻量档，价格极低，适合大规模调用。",
+      "url": "models/qwen3-8-flash/"
+    },
+    {
+      "section": "models",
+      "sectionTitle": "模型图鉴",
+      "name": "Kimi K3",
+      "summary": "Moonshot 通用档，长文本与中文阅读是传统强项。",
+      "url": "models/kimi-k3/"
+    },
+    {
+      "section": "models",
+      "sectionTitle": "模型图鉴",
+      "name": "Kimi K3.1 Pro",
+      "summary": "Kimi 旗舰档，单价比通用档更低、面向复杂任务。",
+      "url": "models/kimi-k3-1-pro/"
+    },
+    {
+      "section": "models",
+      "sectionTitle": "模型图鉴",
+      "name": "MiniMax-M3.1-Flash",
+      "summary": "MiniMax 轻量档，1M 上下文，主打性价比。",
+      "url": "models/minimax-m3-1-flash/"
+    },
+    {
+      "section": "models",
+      "sectionTitle": "模型图鉴",
+      "name": "GPT-6.2 Astra",
+      "summary": "OpenAI 当前最强档，价格也最高，用于最难的推理任务。",
+      "url": "models/gpt-6-2-astra/"
+    },
+    {
+      "section": "models",
+      "sectionTitle": "模型图鉴",
+      "name": "GPT-6.2 Sol",
+      "summary": "OpenAI 主力档，能力与价格的平衡点。",
+      "url": "models/gpt-6-2-sol/"
+    },
+    {
+      "section": "models",
+      "sectionTitle": "模型图鉴",
+      "name": "GPT-6 Luna",
+      "summary": "OpenAI 低价档，$0.10 / $0.50，适合海量简单请求。",
+      "url": "models/gpt-6-luna/"
+    },
+    {
+      "section": "models",
+      "sectionTitle": "模型图鉴",
+      "name": "Claude Fable 5.2",
+      "summary": "Anthropic 旗舰档，长任务与写作质量见长。",
+      "url": "models/claude-fable-5-2/"
+    },
+    {
+      "section": "models",
+      "sectionTitle": "模型图鉴",
+      "name": "Claude Sonnet 5.5",
+      "summary": "Anthropic 主力档，$2 / $10，Agent 场景常用。",
+      "url": "models/claude-sonnet-5-5/"
+    },
+    {
+      "section": "models",
+      "sectionTitle": "模型图鉴",
+      "name": "Claude Haiku 5.5",
+      "summary": "Anthropic 轻量档，$0.10 / $0.50，1M 上下文。",
+      "url": "models/claude-haiku-5-5/"
+    },
+    {
+      "section": "models",
+      "sectionTitle": "模型图鉴",
+      "name": "Gemini 4 Neon",
+      "summary": "Gemini 4 代旗舰，原生多模态，1.05M 上下文。",
+      "url": "models/gemini-4-neon/"
+    },
+    {
+      "section": "models",
+      "sectionTitle": "模型图鉴",
+      "name": "Gemini 4 Hydrogen",
+      "summary": "Gemini 4 代中档，$1.50 / $7.50，多模态不打折。",
+      "url": "models/gemini-4-hydrogen/"
+    },
+    {
+      "section": "models",
+      "sectionTitle": "模型图鉴",
+      "name": "Gemini 3.8 Flash",
+      "summary": "上一代 Flash 档，价格低、吞吐高。",
+      "url": "models/gemini-3-8-flash/"
+    },
+    {
+      "section": "models",
+      "sectionTitle": "模型图鉴",
+      "name": "Grok 4.7",
+      "summary": "xAI 旗舰，$2 / $6，500K 上下文。",
+      "url": "models/grok-4-7/"
+    },
+    {
+      "section": "tools",
+      "sectionTitle": "工具图鉴",
+      "name": "OpenCode",
+      "summary": "开源、模型无关的终端 Agent，把选择权留给模型和供应商。",
+      "url": "tools/opencode/"
+    },
+    {
+      "section": "tools",
+      "sectionTitle": "工具图鉴",
+      "name": "Claude Code",
+      "summary": "Anthropic 的终端优先 Agent，强在长上下文、子 Agent 与 hooks 工程化。",
+      "url": "tools/claude-code/"
+    },
+    {
+      "section": "tools",
+      "sectionTitle": "工具图鉴",
+      "name": "OpenAI Codex",
+      "summary": "OpenAI 的本地 + 云端一体 Agent，ChatGPT 订阅内直接用。",
+      "url": "tools/codex/"
+    },
+    {
+      "section": "tools",
+      "sectionTitle": "工具图鉴",
+      "name": "Gemini CLI",
+      "summary": "Google 的开源终端 Agent，免费额度大方，长上下文是默认能力。",
+      "url": "tools/gemini-cli/"
+    },
+    {
+      "section": "tools",
+      "sectionTitle": "工具图鉴",
+      "name": "GitHub Copilot CLI",
+      "summary": "GitHub 官方终端 Agent，和 Issue、PR、Actions 天然连在一起。",
+      "url": "tools/copilot-cli/"
+    },
+    {
+      "section": "tools",
+      "sectionTitle": "工具图鉴",
+      "name": "Cline",
+      "summary": "开源 IDE Agent 的代表，Plan / Act 分离，BYOK 成本透明。",
+      "url": "tools/cline/"
+    },
+    {
+      "section": "tools",
+      "sectionTitle": "工具图鉴",
+      "name": "Kilo Code",
+      "summary": "把多种 Agent 模式装进一个开源扩展，适合按任务切换策略。",
+      "url": "tools/kilo-code/"
+    },
+    {
+      "section": "tools",
+      "sectionTitle": "工具图鉴",
+      "name": "Aider",
+      "summary": "最「Unix」的配对编程工具：git 原生、终端优先、可接几乎任何模型。",
+      "url": "tools/aider/"
+    },
+    {
+      "section": "tools",
+      "sectionTitle": "工具图鉴",
+      "name": "Amp",
+      "summary": "Sourcegraph 系的 Agent，把云端 Orb 和自带订阅结合，按机器时间收费。",
+      "url": "tools/amp/"
+    },
+    {
+      "section": "tools",
+      "sectionTitle": "工具图鉴",
+      "name": "Warp",
+      "summary": "把终端本身做成 Agent 平台，本地与云端 Agent 共用一套账。",
+      "url": "tools/warp/"
+    },
+    {
+      "section": "tools",
+      "sectionTitle": "工具图鉴",
+      "name": "Goose",
+      "summary": "Block 发起、Linux 基金会托管的本地 Agent，桌面 + CLI，模型与 MCP 全开放。",
+      "url": "tools/goose/"
+    },
+    {
+      "section": "tools",
+      "sectionTitle": "工具图鉴",
+      "name": "Crush",
+      "summary": "Charm 的终端 Agent，Go 编写、启动快，走源码可用许可。",
+      "url": "tools/crush/"
+    },
+    {
+      "section": "tools",
+      "sectionTitle": "工具图鉴",
+      "name": "Cursor",
+      "summary": "最完整的 AI IDE，云端 Agent、Bugbot 与多模型把「写—审—跑」闭环。",
+      "url": "tools/cursor/"
+    },
+    {
+      "section": "tools",
+      "sectionTitle": "工具图鉴",
+      "name": "Windsurf",
+      "summary": "Cognition 把 Windsurf 和 Devin 合成一套：本地 IDE + 云端 Agent 同订阅。",
+      "url": "tools/windsurf/"
+    },
+    {
+      "section": "tools",
+      "sectionTitle": "工具图鉴",
+      "name": "Google Antigravity",
+      "summary": "Google 的 Agent-first 工作台：没有传统 IDE 也能管一群 Agent。",
+      "url": "tools/antigravity/"
+    },
+    {
+      "section": "tools",
+      "sectionTitle": "工具图鉴",
+      "name": "Kiro",
+      "summary": "AWS 的规格驱动 IDE：先写 requirements / design / tasks，再让 Agent 执行。",
+      "url": "tools/kiro/"
+    },
+    {
+      "section": "tools",
+      "sectionTitle": "工具图鉴",
+      "name": "JetBrains Junie",
+      "summary": "JetBrains 官方 Agent，深度嵌进 IntelliJ 系 IDE 的项目模型。",
+      "url": "tools/junie/"
+    },
+    {
+      "section": "tools",
+      "sectionTitle": "工具图鉴",
+      "name": "Zed",
+      "summary": "Rust 写的高性能编辑器，用 ACP 把外部 Agent 接进来。",
+      "url": "tools/zed/"
+    },
+    {
+      "section": "tools",
+      "sectionTitle": "工具图鉴",
+      "name": "Trae",
+      "summary": "字节的 AI IDE，SOLO 模式把「一个人做完一个项目」做成产品。",
+      "url": "tools/trae/"
+    },
+    {
+      "section": "tools",
+      "sectionTitle": "工具图鉴",
+      "name": "Qoder",
+      "summary": "阿里系 Agent 平台，Repo Wiki + Quest + 云端 Agent 组合完整。",
+      "url": "tools/qoder/"
+    },
+    {
+      "section": "tools",
+      "sectionTitle": "工具图鉴",
+      "name": "CodeBuddy",
+      "summary": "腾讯的 AI IDE + CLI，国内版与企业协作能力是主场。",
+      "url": "tools/codebuddy/"
+    },
+    {
+      "section": "tools",
+      "sectionTitle": "工具图鉴",
+      "name": "Devin",
+      "summary": "云端自主 Agent 的标杆：给一个任务，它在 VM 里自己跑完并开 PR。",
+      "url": "tools/devin/"
+    },
+    {
+      "section": "tools",
+      "sectionTitle": "工具图鉴",
+      "name": "GitHub Copilot 云端代理",
+      "summary": "GitHub 原生云端 Agent：把 issue 指派给 Copilot，回来就是一个 PR。",
+      "url": "tools/copilot-cloud/"
+    },
+    {
+      "section": "tools",
+      "sectionTitle": "工具图鉴",
+      "name": "OpenHands",
+      "summary": "MIT 开源的云端 Agent 平台，可自托管，也能接任意模型和 Agent。",
+      "url": "tools/openhands/"
+    },
+    {
+      "section": "tools",
+      "sectionTitle": "工具图鉴",
+      "name": "Factory Droid",
+      "summary": "Droid 把 CLI、桌面、SDK 和云端 Missions 做成一套「软件工厂」。",
+      "url": "tools/factory/"
+    },
+    {
+      "section": "tools",
+      "sectionTitle": "工具图鉴",
+      "name": "Replit Agent",
+      "summary": "从一句话到可部署的全栈应用，Agent 直接把开发、数据库、托管串起来。",
+      "url": "tools/replit/"
+    },
+    {
+      "section": "tools",
+      "sectionTitle": "工具图鉴",
+      "name": "Bolt.new",
+      "summary": "StackBlitz 的浏览器全栈生成器，WebContainer 里直接跑 Node。",
+      "url": "tools/bolt/"
+    },
+    {
+      "section": "tools",
+      "sectionTitle": "工具图鉴",
+      "name": "Lovable",
+      "summary": "面向产品原型的全栈生成器，强在 UI 与 Supabase 集成。",
+      "url": "tools/lovable/"
+    },
+    {
+      "section": "tools",
+      "sectionTitle": "工具图鉴",
+      "name": "v0",
+      "summary": "Vercel 的生成式 UI 工具，从提示词到 Next.js 页面再到部署一条线。",
+      "url": "tools/v0/"
+    },
+    {
+      "section": "tools",
+      "sectionTitle": "工具图鉴",
+      "name": "Augment Code",
+      "summary": "面向团队的企业级 Agent：Context Engine + Cosmos 云端算力，按团队一口价。",
+      "url": "tools/augment/"
+    },
+    {
+      "section": "tools",
+      "sectionTitle": "工具图鉴",
+      "name": "Tabnine",
+      "summary": "老牌企业补全与 Agent 平台，强在私有化、气隙部署与合规。",
+      "url": "tools/tabnine/"
+    }
+  ]
+}
