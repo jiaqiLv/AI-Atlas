@@ -16,6 +16,7 @@ import { site } from "./data/site.mjs";
 import vendors from "./data/vendors.mjs";
 import landscapeItems from "./data/landscape.mjs";
 import { landscapeSvg } from "./scripts/landscape.mjs";
+import { toolsSvg } from "./scripts/tools-chart.mjs";
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const DIST = path.join(ROOT, "dist");
@@ -235,15 +236,20 @@ function renderHome(itemsBySection) {
   return layout({ title: `${site.name} · ${site.nameZh}`, prefix: "", active: "", body });
 }
 
-function renderChartLead(items) {
-  const svg = landscapeSvg(items);
+function renderChartLead(section, items) {
+  const isTools = section.chart === "tools";
+  const svg = isTools ? toolsSvg(items) : landscapeSvg(items);
   const priced = items.filter((i) => i.price);
-  return `<section class="chart-wrap" id="landscape" aria-label="能力 × 价格图">
+  const id = isTools ? "map" : "landscape";
+  const caption = isTools
+    ? `共 ${items.length} 个工具；左侧为免费或自托管，圆点越大自主性越高。`
+    : `图表含 ${items.length} 个模型，其中 ${priced.length} 个有公开报价。越靠左上，单位价格买到的能力越强；虚线为性价比前沿。`;
+  return `<section class="chart-wrap" id="${id}" aria-label="${esc(section.titleZh)}图表">
   <p class="chart__hint">图表较宽，可左右滑动查看完整内容 →</p>
   <figure class="chart">
     ${svg}
   </figure>
-  <p class="chart__caption">图表含 ${items.length} 个模型，其中 ${priced.length} 个有公开报价。越靠左上，单位价格买到的能力越强；虚线为性价比前沿。</p>
+  <p class="chart__caption">${esc(caption)}</p>
 </section>`;
 }
 
@@ -274,7 +280,7 @@ function renderSection(section, items) {
   <p class="lede">${esc(section.blurb)}</p>
   <p class="meta-line">${items.length} ${esc(section.itemNoun)} · ${groups.size} ${esc(section.groupTitle || "组")}</p>
 </header>
-${section.chart ? renderChartLead(landscapeItems) : ""}
+${section.chart ? renderChartLead(section, section.chart === "tools" ? items : landscapeItems) : ""}
 ${section.note ? `<div class="note"><p>${esc(section.note)}</p></div>` : ""}
 ${section.link ? `<div class="note"><p><a class="note__link" href="${esc(/^https?:|^\//.test(section.link.href) ? section.link.href : `../${section.link.href}`)}">${esc(section.link.label)}</a></p></div>` : ""}
 ${groupsHtml}`;
@@ -408,8 +414,9 @@ async function build() {
   await mkdir(path.join(DIST, "assets"), { recursive: true });
   await cp(path.join(ROOT, "assets"), path.join(DIST, "assets"), { recursive: true });
 
-  // 能力 × 价格图：内联在 /models/ 顶部，同时单独导出一份供文档/幻灯片使用
+  // 图表：内联在对应分区顶部，同时单独导出一份供文档/幻灯片使用
   writes.push(writeFile(path.join(DIST, "assets", "landscape.svg"), landscapeSvg(landscapeItems)));
+  writes.push(writeFile(path.join(DIST, "assets", "tools.svg"), toolsSvg(itemsBySection.tools || [])));
   // 旧地址 /landscape/ 只保留一个跳转，避免历史链接失效；不再有独立内容页
   const legacyDir = path.join(DIST, "landscape");
   await mkdir(legacyDir, { recursive: true });

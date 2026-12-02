@@ -24,7 +24,7 @@ export const site = {
       groupBy: "vendor",
       groupTitle: "厂商",
       itemNoun: "个模型",
-      chart: true,
+      chart: "landscape",
       note:
         "价格按每百万 token 的官方标价（输入 / 输出），核对于 2026-12-02；币种沿用各厂商定价页。",
       fields: [
@@ -39,15 +39,20 @@ export const site = {
       slug: "tools",
       title: "Tools",
       titleZh: "工具图鉴",
-      blurb: "编程、Agent、办公与创作类工具，记录实际用法与取舍。",
-      status: "planned",
+      blurb: "编程 Agent 的形态、价格、自主性与适用场景，按类别归档。",
+      status: "live",
       groupBy: "category",
-      groupTitle: "分类",
+      groupTitle: "类别",
       itemNoun: "个工具",
+      chart: "tools",
+      note:
+        "价格核对于 2026-12-02，为个人版或团队起步月费；免费指工具本身不收费，模型用量通常另计。已退场：Roo Code（2026-05 停运）、Continue（2026-06 被 Cursor 收购并归档）、iFlow CLI（2026-04 关停，迁移至 Qoder）。",
       fields: [
-        { key: "category", label: "分类", type: "text", card: true },
+        { key: "category", label: "类别", type: "text", card: true },
         { key: "form", label: "形态", type: "text", card: true },
         { key: "pricing", label: "价格", type: "text", card: true },
+        { key: "autonomy", label: "自主性", type: "text", card: true },
+        { key: "models", label: "模型", type: "text" },
         { key: "bestFor", label: "适用场景", type: "tags" },
       ],
     },

@@ -89,6 +89,32 @@ python3 -m http.server -d dist 8000   # 预览：http://localhost:8000
 - `dist/assets/landscape.svg`：可单独下载/嵌入文档的图
 - `dist/landscape/index.html`：旧地址的跳转页，指向 `/models/#landscape`
 
+### 工具价格地图
+
+`/tools/` 页面顶部是一张类别 × 入门月费点图：每行一个类别，左侧是免费 / 自托管，右侧是按对数刻度的付费起步价；圆环颜色区分开源程度，点大小表示自主性（L3 → L5）。数据只维护 `data/tools.mjs`：
+
+```js
+{
+  slug: "opencode",                 // 详情页地址 /tools/opencode/
+  name: "OpenCode",
+  summary: "一句话定位",             // 列表卡片与详情页导语
+  category: "终端 Agent",            // 图表分行依据
+  form: "CLI · 桌面 · Web",          // 形态
+  pricing: "免费（开源）；Go $10/月", // 列表与详情页展示的完整价格
+  priceFrom: 0,                     // 图表横轴：个人版起步月费，0 = 免费
+  autonomy: "L4 · 长任务",
+  autonomyScore: 4,                 // 图表点大小：3 / 4 / 5
+  openSource: true,                 // 开源（绿）
+  sourceAvailable: false,           // 源码可用（琥珀），与 openSource 二选一
+  models: "多模型（BYOK）",
+  bestFor: ["终端使用", "模型自由"],
+  links: [{ label: "OpenCode", url: "https://opencode.ai/" }],
+  body: "支持极简 Markdown 的正文",
+}
+```
+
+`priceFrom` 放**工具本身的付费起步档**（免费档不算）；核心工具免费、只卖可选模型 / 托管加购的（如 OpenCode Go、Kilo Pass）记 `0`。完整档位仍写在 `pricing` 和 `body` 里。构建会同时产出 `dist/assets/tools.svg`。
+
 ### 加一个新分区（工具 / 技术 / 工作流）
 
 1. 在 `data/site.mjs` 的 `sections` 里加一条：
